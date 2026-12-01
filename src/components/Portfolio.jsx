@@ -320,13 +320,13 @@ function Services() {
   const [open, setOpen] = useState(null);
   return (
     <section
-      className="services-section section-space light-panel"
+      className="services-section section-space"
       id="services"
       aria-labelledby="services-title"
     >
       <div className="section-intro">
         <p className="eyebrow">The useful part.</p>
-        <h2 className="display-title" id="services-title">
+        <h2 className="display-title silver" id="services-title">
           Services
         </h2>
         <p>From the first idea to the everyday details.</p>
@@ -373,7 +373,7 @@ function PersonalProjects() {
       <div className="personal-heading">
         <div>
           <p className="eyebrow">Where it started.</p>
-          <h2 id="personal-title">
+          <h2 className="display-title silver" id="personal-title">
             Early projects.
           </h2>
         </div>

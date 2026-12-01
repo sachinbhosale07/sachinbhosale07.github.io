@@ -9,7 +9,7 @@ export default function Capabilities({ onViewProject }) {
   return (
     <section className="capabilities-section section-space" id="skills" aria-labelledby="skills-title">
       <div className="capabilities-heading">
-        <div><p className="eyebrow">How I build</p><h2 className="silver" id="skills-title">Skills,<br />in practice.</h2></div>
+        <div><p className="eyebrow">How I build</p><h2 className="display-title silver" id="skills-title">Skills,<br />in practice.</h2></div>
         <p>From content integrations to database access and release pipelines. Each capability connects to a project or a working example.</p>
       </div>
       <div className="capabilities-grid">

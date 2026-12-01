@@ -22,7 +22,7 @@ export default function DatePlayground() {
       <div className="playground-intro">
         <div>
           <p className="eyebrow">A small tool. Try it for yourself.</p>
-          <h2 className="silver" id="playground-title" tabIndex="-1">Dates that<br /><span>keep up.</span></h2>
+          <h2 className="display-title silver" id="playground-title" tabIndex="-1">Dates that<br /><span>keep up.</span></h2>
           <p>One of my custom WordPress plugins turns shortcodes into useful dates. Change the date and watch the output follow.</p>
         </div>
         <div className="playground-brand"><span aria-hidden="true"><FiCalendar /></span><div>Dynamic SEO Dates<small>Custom WordPress plugin</small></div></div>

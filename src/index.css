@@ -142,6 +142,11 @@ p {
   letter-spacing: -0.045em;
   text-transform: uppercase;
 }
+.section-intro > .eyebrow,
+.capabilities-heading .eyebrow,
+.playground-intro .eyebrow {
+  color: var(--muted);
+}
 .eyebrow {
   font-size: 14px;
   font-weight: 400;
@@ -206,7 +211,9 @@ p {
   gap: 20px;
 }
 .site-header a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 6px 0;
   font-size: clamp(16px, 1.4vw, 23px);
   font-weight: 500;
@@ -365,6 +372,7 @@ p {
 .resume-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 8px;
   font-size: 14px;
   font-weight: 300;
@@ -495,7 +503,7 @@ p {
 }
 .about-center > .eyebrow {
   margin-bottom: 25px;
-  color: #a5a6aa;
+  color: var(--muted);
 }
 .about-center .display-title {
   margin-bottom: 48px;
@@ -603,12 +611,7 @@ p {
 .services-section {
   padding-bottom: 170px;
 }
-.services-section .section-intro .eyebrow {
-  color: #68686c;
-}
-.services-section .section-intro > p:last-child {
-  color: #727276;
-}
+
 .service-list {
   max-width: 1110px;
   margin: 0 auto;
@@ -892,17 +895,14 @@ p {
 }
 .personal-heading .eyebrow {
   margin-bottom: 20px;
-  color: #9e9da4;
+  color: var(--muted);
 }
 .personal-heading h2 {
-  font-size: clamp(44px, 6vw, 90px);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(62px, 7vw, 104px);
 }
 .personal-heading > p {
   margin-bottom: 5px;
-  color: #a2a3a9;
+  color: var(--muted);
   font-size: 18px;
 }
 .personal-grid {
@@ -976,7 +976,7 @@ p {
   background: radial-gradient(ellipse at bottom left,#26132e55,transparent 55%);
 }
 .contact-intro .eyebrow {
-  color: #9f9ca6;
+  color: var(--muted);
 }
 .contact-intro .display-title {
   margin: 20px 0 28px;
@@ -1350,7 +1350,7 @@ p {
   }
   .hero {
     height: 100svh;
-    min-height: 850px;
+    min-height: 880px;
   }
   .site-header {
     padding-top: 25px;
@@ -1371,10 +1371,12 @@ p {
     text-align: left;
     white-space: normal;
   }
+  /* Start the portrait just under the two-line name so "SACHIN" stays readable. */
   .living-portrait {
-    top: 43%;
-    width: 89vw;
-    max-width: 380px;
+    top: calc(80px + 35.7vw);
+    width: 82vw;
+    max-width: 320px;
+    transform: translate(-50%, 0);
   }
   .portrait-help {
     bottom: -11px;
@@ -1659,7 +1661,7 @@ p {
     margin-bottom: 40px;
   }
   .personal-heading h2 {
-    font-size: clamp(43px, 10vw, 65px);
+    font-size: clamp(40px, 11vw, 65px);
   }
   .personal-heading .eyebrow {
     margin-bottom: 16px;
@@ -1751,14 +1753,13 @@ p {
     gap: 10px;
   }
   .hero {
-    min-height: 850px;
+    min-height: 900px;
   }
   .hero-heading {
     margin-top: 42px;
   }
   .living-portrait {
-    top: 42%;
-    width: 90vw;
+    width: 84vw;
   }
   .hero-bottom {
     bottom: 103px;
