@@ -3,7 +3,10 @@
 Personal portfolio built with React and Tailwind CSS, with a custom interactive
 WebGL portrait and a layout adapted from the supplied Living Portrait reference.
 
-Live site: https://sachinbhosale07.github.io/react-portfolio
+Live site: https://sachinbhosale07.github.io/
+
+This is the primary source repository for the portfolio. The previous
+`react-portfolio` GitHub Pages address redirects visitors here.
 
 ## Development
 
@@ -22,7 +25,7 @@ Every push to `main` builds the app and deploys it to GitHub Pages via
 **Pages → Build and deployment → Source** to **GitHub Actions**.
 
 Pull requests and `redesign/**` branches run asset validation, behavior tests,
-and the production build. Relative asset URLs preserve the project subpath.
+and the production build. Relative asset URLs work at the root and on preview hosts.
 
 ## Updating content
 
