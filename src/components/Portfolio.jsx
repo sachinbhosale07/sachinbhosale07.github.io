@@ -2,20 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
   FiDownload,
-  FiMail,
   FiPlus,
   FiCheck,
-  FiCode,
-  FiLayers,
-  FiMonitor,
-  FiSearch,
-  FiTool,
-  FiZap,
 } from "react-icons/fi";
 import LivingPortrait from "./LivingPortrait";
 import FeaturedWork from "./FeaturedWork";
 import Availability from "./Availability";
 import TechnologyBadge from "./TechnologyBadge";
+import Illustration from "./Illustration";
+import SilkButtonBackground from "./SilkButtonBackground";
 import { createRibbonMotion } from "../gallery/ribbon";
 import { caseStudies, earlyProjectCovers } from "../data/caseStudies";
 import {
@@ -56,7 +51,7 @@ const services = [
     "The work that keeps a good site running. Updates, migrations, security hardening and patient troubleshooting.",
   ],
 ];
-const serviceIcons = [FiMonitor, FiCode, FiLayers, FiSearch, FiZap, FiTool];
+const serviceIllustrations = ["interface", "plugin", "app", "seo", "speed", "delivery"];
 function useMotion() {
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -120,6 +115,7 @@ function useScrollEffects(root, enabled) {
 function ContactButton({ children = "Contact me" }) {
   return (
     <a href="#contact" data-portrait-contact className="contact-pill">
+      <SilkButtonBackground />
       {children}
     </a>
   );
@@ -302,10 +298,9 @@ function Services() {
       </div>
       <div className="service-list">
         {services.map(([name, description], i) => {
-          const Icon = serviceIcons[i];
           return (
           <article className="service-item" key={name}>
-            <span className="service-icon"><Icon aria-hidden="true" /></span>
+            <span className="service-icon"><Illustration name={serviceIllustrations[i]} /></span>
             <div>
               <h3>
                 <button
@@ -457,7 +452,7 @@ export function Contact() {
         method="POST"
         onSubmit={submit}
       >
-        <div className="contact-form-heading"><span className="contact-form-icon" aria-hidden="true"><FiMail /></span><div><h3>Send a message</h3><p>Tell me what you have in mind.</p></div></div>
+        <div className="contact-form-heading"><Illustration name="message" className="contact-form-icon" /><div><h3>Send a message</h3><p>Tell me what you have in mind.</p></div></div>
         <div className="form-row">
           <label>
             Your name
@@ -509,6 +504,7 @@ export function Contact() {
           type="submit"
           disabled={status === "sending"}
         >
+          <SilkButtonBackground />
           {status === "sending" ? (
             "Sending…"
           ) : status === "success" ? (
@@ -517,7 +513,7 @@ export function Contact() {
             </>
           ) : (
             <>
-              <FiMail aria-hidden="true" /> Send message
+              <Illustration name="message" className="button-illustration" /> Send message
             </>
           )}
         </button>

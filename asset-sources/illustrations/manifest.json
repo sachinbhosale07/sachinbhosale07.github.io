@@ -1,0 +1,20 @@
+{
+  "style": "Chrome, graphite and translucent glass; generated originals and existing portfolio artwork",
+  "generatedWith": "Built-in Imagegen, 1 December 2026",
+  "sources": {
+    "pipeline": "asset-sources/illustrations/pipeline.webp",
+    "api": "asset-sources/illustrations/api.webp",
+    "database": "asset-sources/illustrations/database.webp",
+    "app": "asset-sources/illustrations/app.webp",
+    "testing": "asset-sources/illustrations/testing.webp",
+    "interface": "asset-sources/illustrations/interface.webp",
+    "plugin": "public/art/plugin-block.webp",
+    "speed": "public/art/speed-bolt.webp",
+    "seo": "public/art/search-orbit.webp",
+    "delivery": "public/art/hosting-nodes.webp",
+    "ai": "asset-sources/cover-art/ai-brain.webp",
+    "agent": "asset-sources/cover-art/seller.webp",
+    "document": "asset-sources/cover-art/affiliate-publishing.webp",
+    "message": "asset-sources/cover-art/chat.webp"
+  }
+}

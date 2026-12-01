@@ -1,20 +1,18 @@
 import React, { useState } from "react";
-import { FiCheckCircle, FiCpu, FiDatabase, FiGitBranch, FiLayers, FiLink, FiMonitor, FiPackage, FiPlus, FiRefreshCw, FiTerminal, FiTrendingUp, FiZap } from "react-icons/fi";
+import { FiPlus } from "react-icons/fi";
 import { capabilities } from "../data/capabilities";
 import TechnologyBadge from "./TechnologyBadge";
-
-const icons = { api: FiLink, database: FiDatabase, app: FiLayers, testing: FiCheckCircle, delivery: FiGitBranch, interface: FiMonitor, pipeline: FiRefreshCw, plugin: FiPackage, ai: FiCpu, agent: FiTerminal, speed: FiZap, seo: FiTrendingUp };
+import Illustration from "./Illustration";
 
 export default function Capabilities({ onViewProject }) {
   const [expanded, setExpanded] = useState(false);
   function renderSkill(skill) {
-    const Icon = icons[skill.icon];
     return <article className="capability-card" key={skill.id}>
-      <Icon className="capability-icon" aria-hidden="true" />
+      <Illustration name={skill.icon} className="capability-icon" />
       <h3>{skill.title}</h3>
       <p>{skill.description}</p>
       <ul className="capability-tools" aria-label={`${skill.title} tools`}>{skill.tools.map(tool=><li key={tool}><TechnologyBadge name={tool} /></li>)}</ul>
-      {skill.project ? <button className="capability-evidence" type="button" onClick={event=>onViewProject(skill.project,event)}>{skill.evidence}<FiPlus aria-hidden="true" /></button> : <a className="capability-evidence" href={skill.href} target="_blank" rel="noreferrer">{skill.evidence}<FiGitBranch aria-hidden="true" /></a>}
+      {skill.project ? <button className="capability-evidence" type="button" onClick={event=>onViewProject(skill.project,event)}>{skill.evidence}<FiPlus aria-hidden="true" /></button> : <a className="capability-evidence" href={skill.href} target="_blank" rel="noreferrer">{skill.evidence}<Illustration name="delivery" /></a>}
     </article>;
   }
   return (

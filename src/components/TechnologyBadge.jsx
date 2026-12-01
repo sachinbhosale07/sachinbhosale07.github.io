@@ -1,6 +1,6 @@
 import React from "react";
 import { SiNextdotjs, SiTypescript, SiSupabase, SiWordpress, SiPhp, SiPostgresql, SiJest, SiGithubactions, SiVercel, SiCloudflare, SiHtml5, SiCss3, SiReact, SiJavascript, SiNodedotjs, SiMysql, SiNginx, SiRedis, SiComposer } from "react-icons/si";
-import { FiCode, FiCpu, FiSearch, FiShield, FiCheckCircle, FiMonitor, FiGrid, FiLayout, FiRefreshCw, FiTerminal, FiGlobe, FiTrendingUp, FiPackage, FiUserCheck } from "react-icons/fi";
+import Illustration from "./Illustration";
 
 const technologies = {
   "Next.js": [SiNextdotjs, "#eef0f5"],
@@ -22,34 +22,34 @@ const technologies = {
   HTML: [SiHtml5, "#eea887"],
   "Responsive CSS": [SiCss3, "#8fb9f3"],
   CSS: [SiCss3, "#8fb9f3"],
-  "Vibe coding": [FiCpu, "#d6b3ff"],
-  "Technical SEO": [FiSearch, "#b5dec9"],
-  "Row-level security": [FiShield, "#b5dec9"],
-  Vitest: [FiCheckCircle, "#b5dec9"],
-  Playwright: [FiMonitor, "#d6b3ff"],
-  "Keyboard UX": [FiGrid, "#d6b3ff"],
-  "Reusable components": [FiLayout, "#b5dec9"],
+  "Vibe coding": ["ai"],
+  "Technical SEO": ["seo"],
+  "Row-level security": ["database"],
+  Vitest: ["testing"],
+  Playwright: ["testing"],
+  "Keyboard UX": ["interface"],
+  "Reusable components": ["app"],
   MySQL: [SiMysql, "#8cb5df"],
   Nginx: [SiNginx, "#8fd19e"],
   Redis: [SiRedis, "#ee8f86"],
   Cloudflare: [SiCloudflare, "#f8b66f"],
   Composer: [SiComposer, "#c9b48f"],
   "PHP 8": [SiPhp, "#adb6f4"],
-  "WP-CLI": [FiTerminal, "#78bbd9"],
-  "Provider APIs": [FiRefreshCw, "#d6b3ff"],
-  Firecrawl: [FiGlobe, "#f8b66f"],
-  "LLM APIs": [FiCpu, "#d6b3ff"],
-  "Human review": [FiUserCheck, "#b5dec9"],
-  MCP: [FiCpu, "#d6b3ff"],
-  "Claude Code": [FiTerminal, "#e8b48f"],
-  Sitemaps: [FiGlobe, "#b5dec9"],
-  "Rank Math": [FiTrendingUp, "#adb6f4"],
-  "Custom plugin": [FiPackage, "#d6b3ff"],
-  Kadence: [FiLayout, "#8fb9f3"],
-  Accessibility: [FiGrid, "#d6b3ff"],
+  "WP-CLI": ["agent"],
+  "Provider APIs": ["pipeline"],
+  Firecrawl: ["pipeline"],
+  "LLM APIs": ["ai"],
+  "Human review": ["testing"],
+  MCP: ["agent"],
+  "Claude Code": ["agent"],
+  Sitemaps: ["api"],
+  "Rank Math": ["seo"],
+  "Custom plugin": ["plugin"],
+  Kadence: ["interface"],
+  Accessibility: ["interface"],
 };
 
 export default function TechnologyBadge({ name }) {
-  const [Icon, color] = technologies[name] || [FiCode, "#b9b4ca"];
-  return <span className="technology-badge"><Icon aria-hidden="true" style={{ "--technology-color": color }} /><span>{name}</span></span>;
+  const [Icon, color] = technologies[name] || ["app"];
+  return <span className="technology-badge">{typeof Icon === "string" ? <Illustration name={Icon} /> : <Icon aria-hidden="true" style={{ "--technology-color": color }} />}<span>{name}</span></span>;
 }

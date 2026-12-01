@@ -63,6 +63,17 @@ async function main() {
     }
   }
   const covers = require("../asset-sources/project-covers.json").covers;
+  const illustrations = require("../asset-sources/illustrations/manifest.json").sources;
+  for (const [id, source] of Object.entries(illustrations)) {
+    try {
+      await fs.access(path.resolve(root, "..", source));
+      const file = path.join(root, "illustrations", `${id}.webp`);
+      const meta = await sharp(file).metadata();
+      if (meta.width !== 256 || meta.height !== 256 || !meta.hasAlpha)
+        errors.push(`${id}: illustration must be transparent and 256 square`);
+      bytes += (await fs.stat(file)).size;
+    } catch (error) { errors.push(`${id}: ${error.message}`); }
+  }
   if (covers.length !== 19 || new Set(covers.map((cover) => cover.id)).size !== 19)
     errors.push("Expected 19 unique project covers.");
   if (new Set(covers.map((cover) => cover.art)).size !== covers.length)
@@ -83,6 +94,7 @@ async function main() {
         portraitStates: states.length,
         artAssets: 6,
         projectCovers: covers.length,
+        illustratedIcons: Object.keys(illustrations).length,
         mediaBytes: bytes,
         warnings,
         errors,

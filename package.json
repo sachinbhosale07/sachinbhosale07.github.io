@@ -23,7 +23,8 @@
     "resume:pdf": "node resume/build-pdf.js",
     "check:assets": "node scripts/check-assets.cjs",
     "build:brand": "node scripts/build-brand-assets.cjs",
-    "build:covers": "node scripts/build-project-covers.cjs"
+    "build:covers": "node scripts/build-project-covers.cjs",
+    "build:illustrations": "node scripts/build-illustrations.cjs"
   },
   "eslintConfig": {
     "extends": [
