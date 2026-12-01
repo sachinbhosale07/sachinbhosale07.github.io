@@ -54,6 +54,10 @@ async function main() {
   for (const file of [
     "Sachin-Bhosale-Resume.pdf",
     "favicon.svg",
+    "favicon.ico",
+    "manifest.json",
+    "robots.txt",
+    "sitemap.xml",
     "social-preview.jpg",
   ]) {
     try {
@@ -62,6 +66,28 @@ async function main() {
       errors.push(file + " is missing");
     }
   }
+  try {
+    const icon = await fs.readFile(path.join(root, "favicon.ico"));
+    const count = icon.length >= 6 ? icon.readUInt16LE(4) : 0;
+    if (!count || count > 10 || icon.readUInt32LE(0) !== 65536 || icon.length < 6 + count * 16) {
+      errors.push("favicon.ico must be a valid icon container");
+    } else {
+      for (let index = 0; index < count; index++) {
+        const entry = 6 + index * 16, size = icon.readUInt32LE(entry + 8), offset = icon.readUInt32LE(entry + 12);
+        if (offset < 6 + count * 16 || offset + size > icon.length) {
+          errors.push("favicon.ico contains an invalid image offset");
+          continue;
+        }
+        const meta = await sharp(icon.subarray(offset, offset + size)).metadata();
+        if (meta.width !== (icon[entry] || 256) || meta.height !== (icon[entry + 1] || 256))
+          errors.push("favicon.ico image dimensions do not match its directory");
+      }
+    }
+    const sitemap = await fs.readFile(path.join(root, "sitemap.xml"), "utf8");
+    const robots = await fs.readFile(path.join(root, "robots.txt"), "utf8");
+    if (!sitemap.includes("<loc>https://sachinbhosale07.github.io/</loc>")) errors.push("Sitemap must contain the canonical portfolio URL");
+    if (!robots.includes("Sitemap: https://sachinbhosale07.github.io/sitemap.xml")) errors.push("robots.txt must point to the sitemap");
+  } catch (error) { errors.push("Site metadata: " + error.message); }
   const covers = require("../asset-sources/project-covers.json").covers;
   const illustrations = require("../asset-sources/illustrations/manifest.json").sources;
   for (const [id, source] of Object.entries(illustrations)) {

@@ -10,6 +10,23 @@ async function main() {
       .resize(size, size)
       .png()
       .toFile(path.join(root, `logo${size}.png`));
+  const sizes = [16, 24, 32, 48, 64];
+  const images = await Promise.all(sizes.map(size => sharp(Buffer.from(icon)).resize(size, size).png().toBuffer()));
+  const directory = Buffer.alloc(6 + sizes.length * 16);
+  directory.writeUInt16LE(1, 2);
+  directory.writeUInt16LE(sizes.length, 4);
+  let offset = directory.length;
+  images.forEach((image, index) => {
+    const entry = 6 + index * 16;
+    directory[entry] = sizes[index];
+    directory[entry + 1] = sizes[index];
+    directory.writeUInt16LE(1, entry + 4);
+    directory.writeUInt16LE(32, entry + 6);
+    directory.writeUInt32LE(image.length, entry + 8);
+    directory.writeUInt32LE(offset, entry + 12);
+    offset += image.length;
+  });
+  await fs.writeFile(path.join(root, "favicon.ico"), Buffer.concat([directory, ...images]));
   const background = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#646973"/><stop offset="1" stop-color="#bbccd7"/></linearGradient><linearGradient id="p"><stop stop-color="#b600a8"/><stop offset="1" stop-color="#7621b0"/></linearGradient></defs><rect width="1200" height="630" fill="#0c0c0c"/><text x="55" y="66" fill="#d7e2ea" font-family="Arial" font-size="17" letter-spacing="4">SACHIN BHOSALE</text><text x="48" y="204" fill="url(#s)" font-family="Arial" font-weight="900" font-size="135" letter-spacing="-7">HI, I'M SACHIN</text><text x="55" y="468" fill="#d7e2ea" font-family="Arial" font-weight="bold" font-size="27">WORDPRESS &amp;</text><text x="55" y="510" fill="#d7e2ea" font-family="Arial" font-weight="bold" font-size="27">FULL-STACK DEVELOPER</text><text x="55" y="568" fill="#a6aeb8" font-family="Arial" font-size="18">Next.js · Supabase · SEO · Vibe coder</text><rect x="912" y="524" width="230" height="57" rx="28" fill="url(#p)" stroke="#d7e2ea" stroke-width="2"/><text x="1027" y="559" text-anchor="middle" fill="white" font-family="Arial" font-size="16" font-weight="bold" letter-spacing="2">LET'S TALK</text></svg>`,
   );
