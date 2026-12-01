@@ -31,6 +31,7 @@ and the production build. Relative asset URLs work at the root and on preview ho
 
 - Profile, jobs, work sites, projects and skills: `src/data/portfolio.js`
 - Featured projects, case studies, release statuses and filters: `src/data/caseStudies.js`
+- Skills, tooling and project evidence: `src/data/capabilities.js`; the Skills section opens the existing case-study dialogs.
 - Date shortcode behavior: `src/playground/dates.js`; its browser UI is `src/components/DatePlayground.jsx`
 - New page layout and section copy: `src/components/Portfolio.jsx`
 - Visual tokens and responsive layout: `src/index.css`

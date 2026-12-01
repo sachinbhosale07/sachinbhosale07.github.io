@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { FiPlus, FiX } from "react-icons/fi";
 import { caseStudies, filterCaseStudies, projectFilters } from "../data/caseStudies";
 import "./showcase.css";
+import Capabilities from "./Capabilities";
 
 function ReviewComparison() {
   const [position, setPosition] = useState(50);
@@ -41,6 +42,8 @@ export default function FeaturedWork() {
   function onClose() { setActive(null); opener.current?.focus({preventScroll:true}); }
   function showDemo() { close(); requestAnimationFrame(() => { document.getElementById("playground")?.scrollIntoView({behavior:"instant"}); document.getElementById("playground-title")?.focus({preventScroll:true}); }); }
   return (
+    <>
+    <Capabilities onViewProject={(id,event)=>open(caseStudies.find(project=>project.id===id),event)} />
     <section className="featured-work section-space dark-panel" id="projects" aria-labelledby="projects-title">
       <div className="section-intro"><p className="eyebrow">Real projects. A closer look.</p><h2 className="display-title silver" id="projects-title">Projects</h2><p>Useful products, thoughtful interfaces and the work behind them.</p></div>
       <div className="project-filter-bar"><div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(name=><button type="button" key={name} aria-pressed={filter===name} onClick={()=>setFilter(name)}>{name}</button>)}</div><p className="project-count" role="status">{shown.length} {shown.length===1?"project":"projects"}</p></div>
@@ -52,8 +55,9 @@ export default function FeaturedWork() {
       </div>
       <aside className="building-note" aria-label="Currently building"><div><p className="eyebrow">Currently building</p><h3>The next Seller Tools Hub.</h3><p>Directory, comparison and calculator workflows are built. The next milestone is preparing the newer version for production.</p></div><div><span className="building-date">Updated December 2026</span><button className="outline-pill" type="button" onClick={event=>open(caseStudies.find(p=>p.id==="seller-tools-hub"),event)}>Explore the work</button></div></aside>
       <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onClose={onClose} onClick={event=>{if(event.target===event.currentTarget)close();}}>
-        {active && <div className="case-dialog-inner"><div className="case-dialog-bar"><span>Behind the project</span><button autoFocus type="button" onClick={close} aria-label="Close case study"><FiX aria-hidden="true" /></button></div><img className="case-dialog-cover" src={active.cover} alt={`${active.name} portfolio cover`} width="1200" height="630" /><div className="case-body"><div className="case-card-meta"><p className="eyebrow">{active.category}</p><span className="case-status" data-status={active.status}>{active.status}</span></div><h2 id="case-title">{active.name}</h2><p className="case-lead">{active.description}</p><dl className="case-facts"><div><dt>My contribution</dt><dd>{active.role}</dd></div><div><dt>Tools & technologies</dt><dd>{active.stack.join(" · ")}</dd></div></dl><h3>The problem</h3><p>{active.problem}</p><h3>What I worked on</h3><ul>{active.built.map(line=><li key={line}>{line}</li>)}</ul><h3>Where it stands</h3><p>{active.outcome}</p>{active.comparison && <ReviewComparison />}<div className="case-actions">{active.url && <a className="outline-pill" href={active.url} target="_blank" rel="noreferrer">{active.linkLabel}</a>}{active.demo && <button className="outline-pill" type="button" onClick={showDemo}>Try the shortcode playground</button>}<button className="case-back" type="button" onClick={close}>Back to projects</button></div></div></div>}
+        {active && <div className="case-dialog-inner"><div className="case-dialog-bar"><span>Behind the project</span><button autoFocus type="button" onClick={close} aria-label="Close case study"><FiX aria-hidden="true" /></button></div><img className="case-dialog-cover" src={active.cover} alt={`${active.name} portfolio cover`} width="1200" height="630" /><div className="case-body"><div className="case-card-meta"><p className="eyebrow">{active.category}</p><span className="case-status" data-status={active.status}>{active.status}</span></div><h2 id="case-title">{active.name}</h2><p className="case-lead">{active.description}</p><dl className="case-facts"><div><dt>My contribution</dt><dd>{active.role}</dd></div><div><dt>Tools & technologies</dt><dd>{active.stack.join(" · ")}</dd></div></dl><h3>The problem</h3><p>{active.problem}</p><h3>What I worked on</h3><ul>{active.built.map(line=><li key={line}>{line}</li>)}</ul>{active.engineering && <div className="case-engineering"><h3>Engineering details</h3><dl>{active.engineering.map(item=><div key={item.title}><dt>{item.title}</dt><dd>{item.detail}</dd></div>)}</dl></div>}<h3>Where it stands</h3><p>{active.outcome}</p>{active.comparison && <ReviewComparison />}<div className="case-actions">{active.url && <a className="outline-pill" href={active.url} target="_blank" rel="noreferrer">{active.linkLabel}</a>}{active.demo && <button className="outline-pill" type="button" onClick={showDemo}>Try the shortcode playground</button>}<button className="case-back" type="button" onClick={close}>Back to projects</button></div></div></div>}
       </dialog>
     </section>
+    </>
   );
 }

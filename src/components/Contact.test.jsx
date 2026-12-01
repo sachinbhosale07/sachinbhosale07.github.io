@@ -10,7 +10,7 @@ const fill = () => {
   fireEvent.change(screen.getByLabelText("Email address"), {
     target: { value: "test@example.com" },
   });
-  fireEvent.change(screen.getByLabelText("A little about your project"), {
+  fireEvent.change(screen.getByLabelText("Your project or opportunity"), {
     target: { value: "A test of the contact form, without sending a message." },
   });
 };

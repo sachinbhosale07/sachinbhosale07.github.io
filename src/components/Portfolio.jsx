@@ -141,7 +141,7 @@ function Hero({ motion, toggle, reduced }) {
     <section id="home" className="hero" aria-labelledby="hero-title">
       <header className="site-header">
         <nav aria-label="Main navigation">
-          {["about", "services", "projects", "contact"].map((id) => (
+          {["about", "services", "skills", "projects", "contact"].map((id) => (
             <a key={id} href={`#${id}`}>
               {id}
             </a>
@@ -155,10 +155,10 @@ function Hero({ motion, toggle, reduced }) {
       <div className="hero-bottom">
         <div className="hero-role">
           <p>
-            WordPress developer
-            <br />& vibe coder.
+            WordPress &
+            <br />full-stack developer.
           </p>
-          <span>AI-assisted builds · Next.js · Technical SEO</span>
+          <span>Next.js · Supabase · Technical SEO<br />AI-assisted development · Vibe coder</span>
         </div>
         <div className="hero-actions">
           <ContactButton />
@@ -454,13 +454,13 @@ export function Contact() {
       aria-labelledby="contact-title"
     >
       <div className="contact-intro">
-        <p className="eyebrow">Have something in mind?</p>
+        <p className="eyebrow">Have a project or opportunity?</p>
         <h2 className="display-title silver" id="contact-title">
           Let's talk.
         </h2>
         <p>
-          A website to build. A problem to untangle.
-          <br />A good place to start is a conversation.
+          A website to build. A role to fill.
+          <br />Let's start with a conversation.
         </p>
         <a className="contact-email" href={`mailto:${profile.email}`}>
           {profile.email}
@@ -509,13 +509,13 @@ export function Contact() {
           </label>
         </div>
         <label>
-          A little about your project
+          Your project or opportunity
           <textarea
             name="message"
             rows="5"
             minLength="10"
             maxLength="6000"
-            placeholder="What are you working on?"
+            placeholder="Project details, an open role, or what you need help with."
             required
           />
         </label>
@@ -565,7 +565,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <a href="#home" className="footer-name">
-        Sachin Bhosale<span>WordPress Developer · Vibe Coder · SEO Specialist</span>
+        Sachin Bhosale<span>{profile.title}<br />AI-assisted development · Vibe coder</span>
       </a>
       <p>© {new Date().getFullYear()} · Made with care, in Nagpur.</p>
       <a href="#home">Back to top</a>

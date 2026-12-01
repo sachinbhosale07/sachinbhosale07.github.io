@@ -10,6 +10,10 @@ export const caseStudies = [
     role: "Application development, interface refinement & testing",
     problem: "Gym teams need a clear view of memberships, payments and renewals, with different access for owners, receptionists, trainers and members.",
     built: ["A gym dashboard with member search, enrollment and renewal workflows.", "Invoices, payment records, printable receipts and reporting.", "Role-based access, staff workflows and a private member portal."],
+    engineering: [
+      { title: "Data & access", detail: "PostgreSQL migrations, Supabase Auth and row-level security scope records to the active gym and the user's role. Owners, receptionists, trainers and members have different access." },
+      { title: "Testing & delivery", detail: "Vitest and Playwright support unit, database and browser checks. The application is deployed on Vercel for a controlled pilot, with public launch setup still in progress." },
+    ],
     outcome: "Deployed for a controlled pilot. Public onboarding and the commercial launch are still in preparation.",
     url: "https://my-fitness-buddy-kappa.vercel.app/", linkLabel: "View pilot site",
   },
@@ -20,6 +24,9 @@ export const caseStudies = [
     role: "Headless WordPress integration, frontend development & technical SEO",
     problem: "A large mix of listings and editorial content needs useful discovery, consistent templates and a dependable path from WordPress editing to the public site.",
     built: ["Search and content discovery across the directory and editorial pages.", "Reusable review and deal layouts, filters and responsive interfaces.", "Frontend integration for CMS redirects, canonical URLs and sitemap controls."],
+    engineering: [
+      { title: "CMS integration", detail: "WordPress REST API content feeds a Next.js frontend. Published content and CMS-managed redirects need to stay consistent with public URLs, canonicals and sitemap rules." },
+    ],
     outcome: "Published site with working discovery and CMS-managed redirects. Refinements cover both desktop and mobile layouts.",
     url: "https://affdude.com/", linkLabel: "Visit website", comparison: true,
   },
@@ -39,6 +46,9 @@ export const caseStudies = [
     role: "Headless frontend development, review components & responsive QA",
     problem: "Reviews and destination guides need a consistent presentation, readable comparisons and coupon controls that also work on small phones.",
     built: ["Reusable review summaries, pros-and-cons lists and comparison charts.", "Coupon-copy controls, expandable reviews and dismissible deal bars.", "Consistent article cards across search, archives and related content."],
+    engineering: [
+      { title: "Responsive interaction checks", detail: "Review blocks were checked at desktop and narrow-phone widths. Refinements include keyboard-operable dismiss controls, larger tap targets, clearer charts and coupon-copy feedback that recovers after repeated use." },
+    ],
     outcome: "The headless rebuild shown in this case study is a development version, with component checks across desktop and phone widths.",
     url: "https://esimtweaks.com/", linkLabel: "View current website",
   },

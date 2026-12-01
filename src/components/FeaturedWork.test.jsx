@@ -31,6 +31,16 @@ test("case studies display their real release status and restore background scro
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(document.body.style.overflow).not.toBe("hidden");
 });
+test("skill evidence opens the right case study and restores focus to its trigger", () => {
+  render(<FeaturedWork />);
+  const evidence = screen.getByRole("button",{name:"See secure data work in My Fitness Buddy",exact:true});
+  fireEvent.click(evidence);
+  expect(screen.getByRole("dialog")).toHaveAccessibleName("My Fitness Buddy");
+  expect(screen.getByText(/PostgreSQL migrations, Supabase Auth and row-level security/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button",{name:"Close case study",exact:true}));
+  expect(evidence).toHaveFocus();
+  expect(screen.getByRole("link",{name:"View this portfolio's build pipeline",exact:true})).toHaveAttribute("href","https://github.com/sachinbhosale07/sachinbhosale07.github.io/actions");
+});
 test("playground reacts to date changes and validates the countdown target", () => {
   render(<DatePlayground />);
   fireEvent.change(screen.getByLabelText("Preview date"),{target:{value:"2027-01-01"}});
