@@ -367,6 +367,17 @@ p {
     0 5px 22px rgba(181, 1, 167, 0.2),
     4px 4px 12px #7721b1 inset;
 }
+.motion-on .contact-pill {
+  background-size: 240% 160%;
+  animation: contact-gradient-flow 8s ease-in-out infinite;
+}
+@keyframes contact-gradient-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.motion-on .contact-pill:disabled {
+  animation-play-state: paused;
+}
 .contact-pill:disabled {
   opacity: 0.65;
 }
@@ -395,23 +406,9 @@ p {
   font-size: 12px;
   font-weight: 300;
 }
-.motion-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 0 8px 12px;
-  border: 0;
-  color: #bfc1c6;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.motion-toggle:disabled {
-  opacity: 0.6;
-}
 
-/* Two rows move in opposite directions with page scroll. */
+/* Page-scroll movement and native swiping share the same scroll position. */
 .work-ribbon {
-  --ribbon-offset: 0px;
   padding: 100px 0 54px;
 }
 .ribbon-caption {
@@ -424,21 +421,19 @@ p {
 }
 .ribbon-caption-mobile { display: none; }
 .ribbon-track {
-  overflow: hidden;
-  padding: 6px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px var(--page-gutter);
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
 }
+.ribbon-track::-webkit-scrollbar { display: none; }
 .ribbon-row,
 .ribbon-copy {
   display: flex;
   width: max-content;
   gap: 12px;
-}
-.ribbon-row {
-  transform: translate3d(calc(var(--ribbon-offset) - 200px), 0, 0);
-  will-change: transform;
-}
-.ribbon-track-1 .ribbon-row {
-  transform: translate3d(calc(200px - var(--ribbon-offset)), 0, 0);
 }
 .ribbon-tile {
   position: relative;
@@ -477,11 +472,6 @@ p {
 }
 .ribbon-track:focus-within {
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #7621b0 #171717;
-}
-.ribbon-track:focus-within .ribbon-row {
-  transform: none;
 }
 .ribbon-tile:focus-visible {
   outline-offset: -4px;
@@ -1430,10 +1420,6 @@ p {
     font-size: 12px;
     line-height: 1.5;
   }
-  .motion-toggle {
-    flex-shrink: 0;
-    font-size: 12px;
-  }
   .work-ribbon {
     padding-top: 55px;
     padding-bottom: 25px;
@@ -1452,27 +1438,12 @@ p {
   .ribbon-caption-desktop { display: none; }
   .ribbon-caption-mobile { display: inline; }
   .ribbon-track {
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-inline: var(--page-gutter);
-    padding-bottom: 12px;
-    scroll-padding-inline: var(--page-gutter);
-    scroll-snap-type: x proximity;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
-    scrollbar-width: thin;
-    scrollbar-color: #675471 #17131c;
+    padding-bottom: 10px;
   }
-  .ribbon-track .ribbon-row {
-    transform: none !important;
-    will-change: auto;
-  }
-  .ribbon-copy[aria-hidden="true"] { display: none; }
   .ribbon-tile {
     width: min(78vw, 280px);
     height: auto;
     border-radius: 16px;
-    scroll-snap-align: start;
   }
   .ribbon-tile > span {
     font-size: 12px;

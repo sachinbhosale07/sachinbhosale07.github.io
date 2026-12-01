@@ -3,8 +3,6 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
   FiDownload,
   FiMail,
-  FiPause,
-  FiPlay,
   FiPlus,
   FiCheck,
   FiCode,
@@ -18,6 +16,7 @@ import LivingPortrait from "./LivingPortrait";
 import FeaturedWork from "./FeaturedWork";
 import Availability from "./Availability";
 import TechnologyBadge from "./TechnologyBadge";
+import { createRibbonMotion } from "../gallery/ribbon";
 import { caseStudies, earlyProjectCovers } from "../data/caseStudies";
 import {
   profile,
@@ -62,42 +61,24 @@ function useMotion() {
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [enabled, setEnabled] = useState(() => {
-    try {
-      return localStorage.getItem("portfolio-motion") !== "off";
-    } catch {
-      return true;
-    }
-  });
   useEffect(() => {
     const q = window.matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setReduced(q.matches);
     q.addEventListener("change", change);
     return () => q.removeEventListener("change", change);
   }, []);
-  const toggle = () =>
-    setEnabled((value) => {
-      try {
-        localStorage.setItem("portfolio-motion", value ? "off" : "on");
-      } catch {}
-      return !value;
-    });
-  return { motion: enabled && !reduced, toggle, reduced };
+  return { motion: !reduced };
 }
 function useScrollEffects(root, enabled) {
   useEffect(() => {
     if (!enabled || !root.current) return undefined;
     const el = root.current,
-      gallery = el.querySelector(".work-ribbon"),
       about = el.querySelector(".about-section"),
       markers = [...el.querySelectorAll(".stack-marker")];
     let frame = 0;
     const update = () => {
       frame = 0;
       const h = window.innerHeight;
-      const r = gallery.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < h)
-        gallery.style.setProperty("--ribbon-offset", `${(h - r.top) * 0.15}px`);
       const a = about.getBoundingClientRect();
       about.style.setProperty(
         "--read-progress",
@@ -129,7 +110,6 @@ function useScrollEffects(root, enabled) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", scroll);
-      gallery.style.removeProperty("--ribbon-offset");
       about.style.removeProperty("--read-progress");
       markers.forEach((marker) =>
         marker.nextElementSibling.style.removeProperty("--stack-scale"),
@@ -144,7 +124,7 @@ function ContactButton({ children = "Contact me" }) {
     </a>
   );
 }
-function Hero({ motion, toggle, reduced }) {
+function Hero({ motion }) {
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <header className="site-header">
@@ -182,36 +162,24 @@ function Hero({ motion, toggle, reduced }) {
       </div>
       <div className="hero-meta">
         <span>Nagpur, India · Currently at Affinco</span>
-        <button
-          className="motion-toggle"
-          type="button"
-          onClick={toggle}
-          disabled={reduced}
-          aria-pressed={motion}
-          aria-label={
-            reduced
-              ? "Motion disabled by your device preference"
-              : `Turn motion ${motion ? "off" : "on"}`
-          }
-        >
-          {motion ? (
-            <FiPause aria-hidden="true" />
-          ) : (
-            <FiPlay aria-hidden="true" />
-          )}{" "}
-          Motion {motion ? "on" : "off"}
-        </button>
       </div>
     </section>
   );
 }
-function WorkRibbon() {
+function WorkRibbon({ motion }) {
+  const ribbon = useRef(null), controller = useRef(null);
+  useEffect(() => {
+    const engine = createRibbonMotion(ribbon.current);
+    controller.current = engine;
+    return () => { engine.destroy(); controller.current = null; };
+  }, []);
+  useEffect(() => { controller.current?.setEnabled(motion); }, [motion]);
   const rows = [
     work.map((item) => ({ ...item, image: `${process.env.PUBLIC_URL}/covers/${item.name.toLowerCase()}.webp` })),
     caseStudies.filter((item) => item.featured).map((item) => ({ name: item.name, image: item.cover, url: item.url || "#projects" })),
   ];
   return (
-    <section className="work-ribbon" aria-label="A glimpse of my work">
+    <section ref={ribbon} className="work-ribbon" aria-label="A glimpse of my work">
       <div className="ribbon-caption">
         <span>A few things I've worked on</span>
         <span className="ribbon-caption-desktop">Built, improved & maintained</span>
@@ -224,7 +192,7 @@ function WorkRibbon() {
               <div
                 key={copy}
                 className="ribbon-copy"
-                aria-hidden={copy ? "true" : undefined}
+                aria-hidden={copy !== 1 ? "true" : undefined}
               >
                 {row.map((item) => (
                   <a
@@ -232,12 +200,12 @@ function WorkRibbon() {
                     key={item.name}
                     target={item.url.startsWith("#") ? undefined : "_blank"}
                     rel="noreferrer"
-                    tabIndex={copy ? -1 : undefined}
+                    tabIndex={copy !== 1 ? -1 : undefined}
                     className="ribbon-tile"
                   >
                     <img
                       src={item.image}
-                      alt={copy ? "" : `${item.name} project cover`}
+                      alt={copy !== 1 ? "" : `${item.name} project cover`}
                       loading="lazy"
                       width="1200"
                       height="630"
@@ -617,7 +585,7 @@ export default function Portfolio() {
       </a>
       <Hero {...preference} />
       <main id="main-content">
-        <WorkRibbon />
+        <WorkRibbon motion={preference.motion} />
         <About />
         <Services />
         <FeaturedWork />
