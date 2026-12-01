@@ -1,0 +1,22 @@
+{
+  "mode": "Built-in Imagegen",
+  "date": "2026-12-01",
+  "prompts": [
+    {
+      "id": "fitness",
+      "prompt": "Use case: stylized-concept. Asset type: isolated 3D illustration for Sachin Bhosale's portfolio project cover. Subject: A sculptural dumbbell with rounded chrome weights, a mint green center grip, and one small floating chrome membership card behind it. Style: premium editorial 3D product sculpture, rounded shapes, realistic brushed and polished silver metal, restrained mint green #9fe5c9 glass accents, soft studio lighting, clean crisp silhouette. Composition: one cohesive compact centered object group, entirely inside frame with 12 percent clear margins, front three-quarter view. Background: true transparent alpha, no floor or backdrop. No text, no logos, no letters, no watermark, no blue, no purple, no gold. This is a matching asset family for an elegant near-black and silver creative developer portfolio."
+    },
+    {
+      "id": "seller",
+      "prompt": "Use case: stylized-concept. Asset type: isolated 3D illustration for Sachin Bhosale's portfolio project cover. Subject: A friendly small abstract chrome robot head with two simple mint green eyes, beside two floating rounded marketplace tiles. Elegant product mascot, no writing or symbols. Style: premium editorial 3D product sculpture, rounded shapes, realistic brushed and polished silver metal, restrained mint green #9fe5c9 glass accents, soft studio lighting, clean crisp silhouette. Composition: one cohesive compact centered object group, entirely inside frame with 12 percent clear margins, front three-quarter view. Background: true transparent alpha, no floor or backdrop. No text, no logos, no letters, no watermark, no blue, no purple, no gold. This is a matching asset family for an elegant near-black and silver creative developer portfolio."
+    },
+    {
+      "id": "esim",
+      "prompt": "Use case: stylized-concept. Asset type: isolated 3D illustration for Sachin Bhosale's portfolio project cover. Subject: A polished chrome eSIM chip in front of a mint green glass globe, with a delicate silver orbital ring. Style: premium editorial 3D product sculpture, rounded shapes, realistic brushed and polished silver metal, restrained mint green #9fe5c9 glass accents, soft studio lighting, clean crisp silhouette. Composition: one cohesive compact centered object group, entirely inside frame with 12 percent clear margins, front three-quarter view. Background: true transparent alpha, no floor or backdrop. No text, no logos, no letters, no watermark, no blue, no purple, no gold. This is a matching asset family for an elegant near-black and silver creative developer portfolio."
+    },
+    {
+      "id": "agency",
+      "prompt": "Use case: stylized-concept. Asset type: isolated 3D illustration for Sachin Bhosale's portfolio project cover. Subject: A folded sculptural chrome paper airplane flying through one translucent mint green glass ring. Precise architectural folded metal. Style: premium editorial 3D product sculpture, rounded shapes, realistic brushed and polished silver metal, restrained mint green #9fe5c9 glass accents, soft studio lighting, clean crisp silhouette. Composition: one cohesive compact centered object group, entirely inside frame with 12 percent clear margins, front three-quarter view. Background: true transparent alpha, no floor or backdrop. No text, no logos, no letters, no watermark, no blue, no purple, no gold. This is a matching asset family for an elegant near-black and silver creative developer portfolio."
+    }
+  ]
+}

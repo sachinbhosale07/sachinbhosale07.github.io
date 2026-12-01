@@ -12,14 +12,14 @@ import quiz from "../asset/projects/quiz.jpg";
 
 export const profile = {
   name: "Sachin Bhosale",
-  title: "WordPress Developer & SEO Specialist",
+  title: "WordPress Developer, Vibe Coder & SEO Specialist",
   location: "Nagpur, Maharashtra, India",
   email: "sachin.work2424@gmail.com",
   linkedin: "https://www.linkedin.com/in/sachin-bhosale04/",
   github: "https://github.com/sachinbhosale07",
   resume: `${process.env.PUBLIC_URL}/Sachin-Bhosale-Resume.pdf`,
   intro:
-    "I build fast, practical WordPress websites, lightweight custom plugins and SEO-focused publishing systems. For 3+ years I've been developing and maintaining high-traffic affiliate and marketing sites at Affinco.",
+    "WordPress developer, vibe coder and SEO specialist building practical websites, custom plugins and web apps with WordPress, Next.js, Supabase and AI-assisted workflows.",
 };
 
 export const about = {
@@ -171,6 +171,10 @@ export const projects = [
 ];
 
 export const skills = [
+  {
+    group: "Web apps & AI-assisted development",
+    items: ["Next.js", "TypeScript", "Supabase", "Vibe coding", "AI-assisted development"],
+  },
   {
     group: "WordPress",
     items: ["WordPress", "Custom Themes", "Custom Plugins", "Gutenberg", "Kadence", "Elementor"],

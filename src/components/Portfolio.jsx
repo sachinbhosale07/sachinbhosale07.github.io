@@ -9,6 +9,9 @@ import {
   FiCheck,
 } from "react-icons/fi";
 import LivingPortrait from "./LivingPortrait";
+import FeaturedWork from "./FeaturedWork";
+import DatePlayground from "./DatePlayground";
+import { caseStudies, earlyProjectCovers } from "../data/caseStudies";
 import {
   profile,
   work,
@@ -20,7 +23,7 @@ import {
 
 const media = (name) => `${process.env.PUBLIC_URL}/art/${name}.webp`;
 const aboutText =
-  "I build websites that work as well as they look. At Affinco, I bring WordPress development, technical SEO and publishing together — creating fast websites, focused plugins and practical tools that make everyday work a little easier.";
+  "I build practical websites and web apps with WordPress, Next.js and Supabase. At Affinco, I bring development and technical SEO together. As a vibe coder, I use AI to explore ideas, build faster and refine the details — then test what goes live.";
 const services = [
   [
     "WordPress websites",
@@ -29,6 +32,10 @@ const services = [
   [
     "Plugins & Gutenberg",
     "Small, focused tools for the way you work. Custom PHP plugins, Gutenberg blocks and useful features without an oversized plugin stack.",
+  ],
+  [
+    "Headless & web apps",
+    "WordPress content with a Next.js frontend, or a focused web app with Supabase. Practical interfaces and workflows shaped around the people using them.",
   ],
   [
     "Technical SEO",
@@ -149,9 +156,9 @@ function Hero({ motion, toggle, reduced }) {
         <div className="hero-role">
           <p>
             WordPress developer
-            <br />& SEO specialist.
+            <br />& vibe coder.
           </p>
-          <span>Thoughtful websites. Practical solutions.</span>
+          <span>AI-assisted builds · Next.js · Technical SEO</span>
         </div>
         <div className="hero-actions">
           <ContactButton />
@@ -192,8 +199,8 @@ function Hero({ motion, toggle, reduced }) {
 }
 function WorkRibbon() {
   const rows = [
-    work,
-    projects.filter((p) => p.image).map((p) => ({ ...p, url: p.code })),
+    work.map((item) => ({ ...item, image: `${process.env.PUBLIC_URL}/covers/${item.name.toLowerCase()}.webp` })),
+    caseStudies.filter((item) => item.featured).map((item) => ({ name: item.name, image: item.cover, url: item.url || "#projects" })),
   ];
   return (
     <section className="work-ribbon" aria-label="A glimpse of my work">
@@ -214,14 +221,14 @@ function WorkRibbon() {
                   <a
                     href={item.url}
                     key={item.name}
-                    target="_blank"
+                    target={item.url.startsWith("#") ? undefined : "_blank"}
                     rel="noreferrer"
                     tabIndex={copy ? -1 : undefined}
                     className="ribbon-tile"
                   >
                     <img
                       src={item.image}
-                      alt={copy ? "" : `${item.name} website`}
+                      alt={copy ? "" : `${item.name} project cover`}
                       loading="lazy"
                       width="420"
                       height="270"
@@ -295,7 +302,7 @@ function About() {
       <div className="skills-strip" aria-label="Tools and skills">
         {skills
           .flatMap((g) => g.items)
-          .filter((_, i) => i % 3 === 0)
+          .filter((item) => ["WordPress", "PHP", "Next.js", "TypeScript", "Supabase", "Technical SEO", "Vibe coding"].includes(item))
           .map((item) => (
             <span key={item}>{item}</span>
           ))}
@@ -350,161 +357,6 @@ function Services() {
     </section>
   );
 }
-const selected = [
-  {
-    name: "Affinco",
-    category: "Company website",
-    description:
-      "WordPress development and ongoing care for the agency I work with.",
-    images: [work[0], work[1], work[3]],
-    link: work[0].url,
-    label: "Visit website",
-  },
-  {
-    name: "Publishing, at scale",
-    category: "Company & brand websites",
-    description:
-      "Development, optimisation and maintenance across Affinco's publishing brands.",
-    images: [work[3], work[2], work[4]],
-    link: work[1].url,
-    label: "Explore AFFMaven",
-  },
-  {
-    name: "Dynamic SEO Dates",
-    category: "Custom WordPress plugin",
-    title: "One small plugin. One less repetitive task.",
-    description:
-      "Auto-updating dates through shortcodes and a Gutenberg block for evergreen content.",
-    art: "dynamic-dates",
-    link: "#contact",
-    label: "Discuss a plugin",
-  },
-];
-function SelectedWork() {
-  return (
-    <section
-      className="projects-section section-space dark-panel"
-      id="projects"
-      aria-labelledby="projects-title"
-    >
-      <div className="section-intro">
-        <p className="eyebrow">A selection of the work.</p>
-        <h2 className="display-title silver" id="projects-title">
-          Projects
-        </h2>
-        <p>Real websites. Focused tools. A bit of curiosity.</p>
-      </div>
-      <div className="project-stack">
-        {selected.map((item, i) => (
-          <React.Fragment key={item.name}>
-            <div className="stack-marker" aria-hidden="true" />
-            <article className="stack-card" style={{ "--card-index": i }}>
-              <div className="stack-card-header">
-                <div className="project-identity">
-                  <span className="project-number" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  <div>
-                    <p className="eyebrow">{item.category}</p>
-                    <h3>{item.name}</h3>
-                  </div>
-                </div>
-                <a
-                  className="outline-pill"
-                  href={item.link}
-                  target={item.link.startsWith("#") ? undefined : "_blank"}
-                  rel="noreferrer"
-                >
-                  {item.label}
-                </a>
-              </div>
-              <div
-                className={`project-image-grid ${item.art ? "project-art-grid" : ""}`}
-              >
-                {item.art ? (
-                  <>
-                    <div className="plugin-copy">
-                      <p className="eyebrow">
-                        Purpose-built, without the bloat.
-                      </p>
-                      <h4>{item.title}</h4>
-                      <p>{item.description}</p>
-                      <div className="project-tags">
-                        {["PHP", "Gutenberg", "WordPress"].map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                      <code>{new Date().getFullYear()}</code>
-                      <span className="plugin-caption">
-                        A simple idea for evergreen content.
-                      </span>
-                    </div>
-                    <img
-                      src={media(item.art)}
-                      className="plugin-cover"
-                      alt="Sculptural calendar illustration for Dynamic SEO Dates"
-                      loading="lazy"
-                      width="1400"
-                      height="875"
-                    />
-                  </>
-                ) : (
-                  <>
-                    <div className="image-pair">
-                      {item.images.slice(1).map((image) => (
-                        <a
-                          key={image.name}
-                          href={image.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <img
-                            src={image.image}
-                            alt={`${image.name} homepage`}
-                            loading="lazy"
-                            width="800"
-                            height="600"
-                          />
-                          <span>{image.name}</span>
-                        </a>
-                      ))}
-                    </div>
-                    <a
-                      className="project-main-image"
-                      href={item.images[0].url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <img
-                        src={item.images[0].image}
-                        alt={`${item.images[0].name} homepage`}
-                        loading="lazy"
-                        width="1000"
-                        height="750"
-                      />
-                    </a>
-                  </>
-                )}
-              </div>
-              <div className="project-card-foot">
-                <p>
-                  {item.art
-                    ? "Custom plugins shaped around real workflows."
-                    : item.description}
-                </p>
-                <span>
-                  {item.art
-                    ? "Shortcodes + blocks"
-                    : "Development · SEO · Care"}
-                </span>
-              </div>
-            </article>
-          </React.Fragment>
-        ))}
-      </div>
-    </section>
-  );
-}
 function PersonalProjects() {
   return (
     <section
@@ -513,18 +365,17 @@ function PersonalProjects() {
     >
       <div className="personal-heading">
         <div>
-          <p className="eyebrow">After hours & side quests.</p>
+          <p className="eyebrow">Where it started.</p>
           <h2 id="personal-title">
-            Always building
-            <br />
-            something.
+            Early projects.
           </h2>
         </div>
         <p>
-          From conference discovery to music players.
-          <br />A few things I've made along the way.
+          Small experiments in interfaces, JavaScript and building for the web.
         </p>
       </div>
+      <details className="early-projects">
+      <summary>Explore five early projects <FiPlus aria-hidden="true" /></summary>
       <div className="personal-grid">
         {projects
           .filter((p) => p.name !== "Dynamic SEO Dates")
@@ -537,12 +388,8 @@ function PersonalProjects() {
                 rel="noreferrer"
               >
                 <img
-                  src={project.image || media("conference-nights")}
-                  alt={
-                    project.image
-                      ? `${project.name} screenshot`
-                      : "Conference Nights event illustration"
-                  }
+                  src={`${process.env.PUBLIC_URL}/covers/${earlyProjectCovers[project.name]}.webp`}
+                  alt={`${project.name} portfolio cover`}
                   loading="lazy"
                   width="700"
                   height="440"
@@ -570,6 +417,7 @@ function PersonalProjects() {
             </article>
           ))}
       </div>
+      </details>
     </section>
   );
 }
@@ -717,7 +565,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <a href="#home" className="footer-name">
-        Sachin Bhosale<span>WordPress Developer & SEO Specialist</span>
+        Sachin Bhosale<span>WordPress Developer · Vibe Coder · SEO Specialist</span>
       </a>
       <p>© {new Date().getFullYear()} · Made with care, in Nagpur.</p>
       <a href="#home">Back to top</a>
@@ -766,7 +614,8 @@ export default function Portfolio() {
         <WorkRibbon />
         <About />
         <Services />
-        <SelectedWork />
+        <FeaturedWork />
+        <DatePlayground />
         <PersonalProjects />
         <Contact />
       </main>

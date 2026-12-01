@@ -22,7 +22,8 @@
     "prepare:assets": "node scripts/prepare-assets.cjs",
     "resume:pdf": "node resume/build-pdf.js",
     "check:assets": "node scripts/check-assets.cjs",
-    "build:brand": "node scripts/build-brand-assets.cjs"
+    "build:brand": "node scripts/build-brand-assets.cjs",
+    "build:covers": "node scripts/build-project-covers.cjs"
   },
   "eslintConfig": {
     "extends": [

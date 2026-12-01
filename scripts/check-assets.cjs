@@ -62,11 +62,27 @@ async function main() {
       errors.push(file + " is missing");
     }
   }
+  const covers = require("../asset-sources/project-covers.json").covers;
+  if (covers.length !== 14 || new Set(covers.map((cover) => cover.id)).size !== 14)
+    errors.push("Expected 14 unique project covers.");
+  if (new Set(covers.map((cover) => cover.art)).size !== covers.length)
+    errors.push("Each project cover must use a different niche illustration.");
+  for (const cover of covers) {
+    for (const format of ["webp", "jpg"]) {
+      try {
+        const file = path.join(root, "covers", `${cover.id}.${format}`);
+        const meta = await sharp(file).metadata();
+        if (meta.width !== 1200 || meta.height !== 630)
+          errors.push(`${cover.id}.${format}: wrong cover dimensions`);
+      } catch (error) { errors.push(`${cover.id}.${format}: ${error.message}`); }
+    }
+  }
   console.log(
     JSON.stringify(
       {
         portraitStates: states.length,
         artAssets: 6,
+        projectCovers: covers.length,
         mediaBytes: bytes,
         warnings,
         errors,

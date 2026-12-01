@@ -30,6 +30,8 @@ and the production build. Relative asset URLs work at the root and on preview ho
 ## Updating content
 
 - Profile, jobs, work sites, projects and skills: `src/data/portfolio.js`
+- Featured projects, case studies, release statuses and filters: `src/data/caseStudies.js`
+- Date shortcode behavior: `src/playground/dates.js`; its browser UI is `src/components/DatePlayground.jsx`
 - New page layout and section copy: `src/components/Portfolio.jsx`
 - Visual tokens and responsive layout: `src/index.css`
 - Screenshots: `src/asset/work/` (company sites) and `src/asset/projects/`
@@ -55,6 +57,23 @@ portrait is offscreen or the document is hidden. Text and navigation do not
 depend on the animation engine.
 
 ## Generated media
+
+All 14 project previews use matching 1200×630 covers under `public/covers/`.
+Each uses a different niche illustration, with a WebP for the page and a JPEG
+for sharing. The generator rejects repeated illustrations. Actual website icons are
+preserved in `public/covers/logos/`; early projects link to GitHub and use the
+GitHub favicon. These are portfolio illustrations, not screenshots of the products.
+Run `npm run build:covers` to rebuild them from the retained artwork and logos.
+Artwork prompts and logo sources are recorded in `asset-sources/project-cover-prompts.json`
+and `asset-sources/project-covers.json`. Additional niche-specific artwork prompts
+are in `asset-sources/unique-cover-prompts.json`.
+
+Featured projects open native, keyboard-accessible case-study dialogs. Release
+statuses deliberately distinguish the Fitness Buddy pilot, development builds,
+and live sites. The AFFDude comparison uses recorded before/after component
+captures from 24 November 2026; it does not claim a change in the editorial score.
+The date playground demonstrates a subset of the original plugin's real
+shortcodes in the browser. It does not call WordPress or execute PHP.
 
 `public/portrait/*.webp` and `public/art/*.webp` are the production media.
 Whole portrait frames were generated with built-in Imagegen from the user's

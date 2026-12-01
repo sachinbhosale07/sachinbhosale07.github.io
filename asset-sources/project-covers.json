@@ -1,0 +1,147 @@
+{
+  "created": "2026-12-01",
+  "generator": "Built-in Imagegen for sculpture artwork; Sharp/SVG for consistent typography and official logos",
+  "icons": [
+    {
+      "id": "affinco",
+      "source": "https://affinco.com/wp-content/uploads/2024/03/cropped-AFFInco-logo-180x180.webp"
+    },
+    {
+      "id": "affmaven",
+      "source": "https://affmaven.com/wp-content/uploads/2024/08/cropped-AFFMaven-site-icon-logo-180x180.png"
+    },
+    {
+      "id": "affninja",
+      "source": "https://affninja.com/wp-content/uploads/2026/09/affninja-favicon-1.png"
+    },
+    {
+      "id": "aimojo",
+      "source": "https://aimojo.io/wp-content/uploads/2022/12/cropped-favicon-270x270.png"
+    },
+    {
+      "id": "affdude",
+      "source": "https://affdude.com/brand/kit/app-icon.png"
+    },
+    {
+      "id": "esimtweaks",
+      "source": "https://esimtweaks.com/wp-content/uploads/2026/11/esimtweaks-apple-touch-icon.png"
+    },
+    {
+      "id": "fitness",
+      "source": "https://my-fitness-buddy-kappa.vercel.app/apple-icon.png?apple-icon.0eo4qe9s2nkfs.png"
+    },
+    {
+      "id": "seller",
+      "source": "Existing project brand asset"
+    },
+    {
+      "id": "github",
+      "source": "https://github.githubassets.com/favicons/favicon.png"
+    },
+    {
+      "id": "dates",
+      "source": "Existing project brand asset"
+    }
+  ],
+  "covers": [
+    {
+      "id": "fitness-buddy",
+      "width": 1200,
+      "height": 630,
+      "art": "fitness",
+      "logo": "fitness"
+    },
+    {
+      "id": "affdude",
+      "width": 1200,
+      "height": 630,
+      "art": "search-orbit",
+      "logo": "affdude"
+    },
+    {
+      "id": "seller-tools-hub",
+      "width": 1200,
+      "height": 630,
+      "art": "seller",
+      "logo": "seller"
+    },
+    {
+      "id": "esimtweaks",
+      "width": 1200,
+      "height": 630,
+      "art": "esim",
+      "logo": "esimtweaks"
+    },
+    {
+      "id": "affinco",
+      "width": 1200,
+      "height": 630,
+      "art": "agency-growth",
+      "logo": "affinco"
+    },
+    {
+      "id": "affmaven",
+      "width": 1200,
+      "height": 630,
+      "art": "affiliate-publishing",
+      "logo": "affmaven"
+    },
+    {
+      "id": "affninja",
+      "width": 1200,
+      "height": 630,
+      "art": "campaign-target",
+      "logo": "affninja"
+    },
+    {
+      "id": "aimojo",
+      "width": 1200,
+      "height": 630,
+      "art": "ai-brain",
+      "logo": "aimojo"
+    },
+    {
+      "id": "dynamic-dates",
+      "width": 1200,
+      "height": 630,
+      "art": "dynamic-dates",
+      "logo": "dates"
+    },
+    {
+      "id": "conference-nights",
+      "width": 1200,
+      "height": 630,
+      "art": "conference",
+      "logo": "github"
+    },
+    {
+      "id": "spotify",
+      "width": 1200,
+      "height": 630,
+      "art": "music",
+      "logo": "github"
+    },
+    {
+      "id": "ichat",
+      "width": 1200,
+      "height": 630,
+      "art": "chat",
+      "logo": "github"
+    },
+    {
+      "id": "animewear",
+      "width": 1200,
+      "height": 630,
+      "art": "fashion",
+      "logo": "github"
+    },
+    {
+      "id": "quiz",
+      "width": 1200,
+      "height": 630,
+      "art": "quiz",
+      "logo": "github"
+    }
+  ],
+  "uniqueIllustrations": 14
+}
