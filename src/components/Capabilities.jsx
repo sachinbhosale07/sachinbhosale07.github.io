@@ -1,16 +1,16 @@
 import React from "react";
-import { FiCheckCircle, FiDatabase, FiGitBranch, FiLayers, FiLink, FiMonitor, FiPlus } from "react-icons/fi";
+import { FiCheckCircle, FiCpu, FiDatabase, FiGitBranch, FiLayers, FiLink, FiMonitor, FiPackage, FiPlus, FiRefreshCw, FiTerminal, FiTrendingUp, FiZap } from "react-icons/fi";
 import { capabilities } from "../data/capabilities";
 import TechnologyBadge from "./TechnologyBadge";
 
-const icons = { api: FiLink, database: FiDatabase, app: FiLayers, testing: FiCheckCircle, delivery: FiGitBranch, interface: FiMonitor };
+const icons = { api: FiLink, database: FiDatabase, app: FiLayers, testing: FiCheckCircle, delivery: FiGitBranch, interface: FiMonitor, pipeline: FiRefreshCw, plugin: FiPackage, ai: FiCpu, agent: FiTerminal, speed: FiZap, seo: FiTrendingUp };
 
 export default function Capabilities({ onViewProject }) {
   return (
     <section className="capabilities-section section-space" id="skills" aria-labelledby="skills-title">
       <div className="capabilities-heading">
         <div><p className="eyebrow">How I build</p><h2 className="display-title silver" id="skills-title">Skills,<br />in practice.</h2></div>
-        <p>From content integrations to database access and release pipelines. Each capability connects to a project or a working example.</p>
+        <p>From data pipelines and custom plugins to AI workflows, caching and release pipelines. Each capability connects to a project or a working example.</p>
       </div>
       <div className="capabilities-grid">
         {capabilities.map((skill) => {

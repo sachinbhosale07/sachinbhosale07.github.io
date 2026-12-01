@@ -1,5 +1,41 @@
 export const capabilities = [
   {
+    id: "pipelines", title: "Data pipelines & feeds", icon: "pipeline",
+    tools: ["PHP", "MySQL", "Provider APIs"],
+    description: "Pull plans and prices from many provider feeds, normalise them and keep them current with safe, repeatable syncs.",
+    project: "esimaddict", evidence: "See the data pipeline in eSIMAddict",
+  },
+  {
+    id: "plugins", title: "Custom WordPress plugins", icon: "plugin",
+    tools: ["PHP", "Composer", "WP-CLI"],
+    description: "Build platform plugins with their own tables, post types, templates and admin tools instead of stacking third-party plugins.",
+    project: "hostingscale", evidence: "See the platform plugin in HostingScale",
+  },
+  {
+    id: "ai-content", title: "AI workflows with human review", icon: "ai",
+    tools: ["Firecrawl", "LLM APIs", "Human review"],
+    description: "Collect facts from the web, draft with AI and keep a person in charge, with a source and a check date on every fact.",
+    project: "affdigest", evidence: "See sourced data in AFFDigest",
+  },
+  {
+    id: "ai-agents", title: "AI agents for WordPress", icon: "agent",
+    tools: ["MCP", "Claude Code", "WordPress"],
+    description: "Run live WordPress sites through AI agents, with checked files, backups and cache purges on every deploy.",
+    project: "esimaddict", evidence: "See AI-run deploys in eSIMAddict",
+  },
+  {
+    id: "performance", title: "Caching & performance", icon: "speed",
+    tools: ["Nginx", "Redis", "Cloudflare"],
+    description: "Find what blocks the page cache, tune server caching and keep data-heavy pages fast.",
+    project: "esimninja", evidence: "See caching fixes in eSIMNinja",
+  },
+  {
+    id: "seo-engineering", title: "Technical SEO engineering", icon: "seo",
+    tools: ["Technical SEO", "Sitemaps", "Rank Math"],
+    description: "Keep thin pages out of search, return real 404s and redirects, and generate sitemaps and meta data from the data itself.",
+    project: "proxymojo", evidence: "See SEO rules in ProxyMojo",
+  },
+  {
     id: "apis", title: "CMS & API integration", icon: "api",
     tools: ["WordPress REST API", "PHP", "Next.js"],
     description: "Connect editorial content to usable frontends, with CMS-managed redirects and publishing workflows.",

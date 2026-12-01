@@ -86,6 +86,7 @@ export const caseStudies = [
     engineering: [
       { title: "Reliable syncs", detail: "Saved conditional-request state let test runs and failed runs affect the next real sync, and could end a multi-page feed early. Syncs now skip unchanged plans by comparing a content hash instead." },
       { title: "Large catalogues", detail: "Countries with very large catalogues are split into a main file and size-based parts, so pages stay within the size budget." },
+      { title: "AI-run deploys", detail: "Production changes ship through an AI agent connected to WordPress over MCP. Files are checksum-verified, linted and backed up before they are written, and the page cache is purged afterwards." },
     ],
     outcome: "Live at esimaddict.com, comparing plans from 114 providers across 240 destinations (December 2026).",
     url: "https://esimaddict.com/", linkLabel: "Visit eSIMAddict",
