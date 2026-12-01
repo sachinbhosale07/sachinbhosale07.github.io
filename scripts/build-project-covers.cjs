@@ -1,6 +1,6 @@
 const fs=require('node:fs/promises'),path=require('node:path'),sharp=require('sharp');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'public/covers'),artDir=path.join(root,'asset-sources/cover-art');
-const artwork={"fitness":true,"seller":true,"esim":true,"ai-brain":true,"music":true,"conference":true,"fashion":true,"quiz":true,"agency-growth":true,"affiliate-publishing":true,"campaign-target":true,"chat":true};
+const artwork={"fitness":true,"seller":true,"esim":true,"ai-brain":true,"music":true,"conference":true,"fashion":true,"quiz":true,"agency-growth":true,"affiliate-publishing":true,"campaign-target":true,"chat":true,"price-tag":true,"shield":true};
 const covers=[
  ['fitness-buddy',['MY FITNESS','BUDDY'],'GYM MANAGEMENT APP','Memberships. Teams. Everyday operations.','fitness','fitness'],
  ['affdude',['AFFDUDE'],'HEADLESS WORDPRESS','A directory built for discovery.','affdude','search-orbit'],
@@ -12,6 +12,11 @@ const covers=[
  ['aimojo',['AIMOJO'],'AI TOOLS DIRECTORY','Helping readers discover useful tools.','aimojo','ai-brain'],
  ['dynamic-dates',['DYNAMIC','SEO DATES'],'WORDPRESS PLUGIN','One small plugin. Less repetitive work.','dates','dynamic-dates'],
  ['affmashup',['AFFMASHUP'],'AFFILIATE EVENTS & COMMUNITY','Conferences. Side events. Better connections.','affmashup','conference'],
+ ['affdigest',['AFFDIGEST'],'AFFILIATE NETWORK INTELLIGENCE','Facts with a source and a date.','affdigest','plugin-block'],
+ ['esimaddict',['eSIMADDICT'],'PRICE-PER-GB COMPARISON','Know what a gigabyte actually costs.','esimaddict','price-tag'],
+ ['esimninja',['eSIMNINJA'],'TRAVEL eSIM COMPARISON','Current plans for every destination.','esimninja','speed-bolt'],
+ ['hostingscale',['HOSTING','SCALE'],'HOSTING COMPARISON','Renewal prices beside every deal.','hostingscale','hosting-nodes'],
+ ['proxymojo',['PROXYMOJO'],'PROXY & PRIVACY TOOLS','Choose on evidence, not hype.','proxymojo','shield'],
  ['spotify',['SPOTIFY','CLONE'],'EARLY WEB PROJECT','A music player made for learning.','github','music'],
  ['ichat',['iCHAT'],'REAL-TIME CHAT APP','Small messages. Real-time connections.','github','chat'],
  ['animewear',['ANIMEWEAR'],'EARLY E-COMMERCE PROJECT','An exercise in building a storefront.','github','fashion'],
@@ -36,4 +41,4 @@ async function buildCover([id,lines,category,description,logo,art]){
  return {id,width:1200,height:630,art,logo};
 }
 
-(async()=>{if(new Set(covers.map(cover=>cover[5])).size!==covers.length)throw new Error('Every project must use distinct artwork.');const records=[];for(const cover of covers)records.push(await buildCover(cover));const file=path.join(root,'asset-sources/project-covers.json');const manifest=JSON.parse(await fs.readFile(file,'utf8'));manifest.covers=records;manifest.uniqueIllustrations=records.length;await fs.writeFile(file,JSON.stringify(manifest,null,2));console.log('Rebuilt 14 unique niche-specific project covers.');})().catch(error=>{console.error(error.message);process.exitCode=1;});
+(async()=>{if(new Set(covers.map(cover=>cover[5])).size!==covers.length)throw new Error('Every project must use distinct artwork.');const records=[];for(const cover of covers)records.push(await buildCover(cover));const file=path.join(root,'asset-sources/project-covers.json');const manifest=JSON.parse(await fs.readFile(file,'utf8'));manifest.covers=records;manifest.uniqueIllustrations=records.length;await fs.writeFile(file,JSON.stringify(manifest,null,2));console.log(`Rebuilt ${records.length} unique niche-specific project covers.`);})().catch(error=>{console.error(error.message);process.exitCode=1;});

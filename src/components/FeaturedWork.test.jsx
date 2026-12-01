@@ -11,13 +11,13 @@ beforeAll(() => {
 
 test("filters switch between featured work, plugin work and the full project collection", () => {
   render(<FeaturedWork />);
-  expect(screen.getByRole("status")).toHaveTextContent("5 projects");
+  expect(screen.getByRole("status")).toHaveTextContent("9 projects");
   fireEvent.click(screen.getByRole("button", {name:"Plugins",exact:true}));
-  expect(screen.getByRole("status")).toHaveTextContent("1 project");
+  expect(screen.getByRole("status")).toHaveTextContent("6 projects");
   expect(screen.getByRole("heading",{name:"Dynamic SEO Dates",exact:true})).toBeInTheDocument();
   expect(screen.queryByRole("heading",{name:"My Fitness Buddy",exact:true})).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button",{name:"All work",exact:true}));
-  expect(screen.getByRole("status")).toHaveTextContent("10 projects");
+  expect(screen.getByRole("status")).toHaveTextContent("15 projects");
   expect(screen.getByRole("heading",{name:"AFFMashup",exact:true})).toBeInTheDocument();
   expect(screen.queryByText("Conference Nights")).not.toBeInTheDocument();
 });

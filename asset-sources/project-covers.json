@@ -119,6 +119,41 @@
       "logo": "affmashup"
     },
     {
+      "id": "affdigest",
+      "width": 1200,
+      "height": 630,
+      "art": "plugin-block",
+      "logo": "affdigest"
+    },
+    {
+      "id": "esimaddict",
+      "width": 1200,
+      "height": 630,
+      "art": "price-tag",
+      "logo": "esimaddict"
+    },
+    {
+      "id": "esimninja",
+      "width": 1200,
+      "height": 630,
+      "art": "speed-bolt",
+      "logo": "esimninja"
+    },
+    {
+      "id": "hostingscale",
+      "width": 1200,
+      "height": 630,
+      "art": "hosting-nodes",
+      "logo": "hostingscale"
+    },
+    {
+      "id": "proxymojo",
+      "width": 1200,
+      "height": 630,
+      "art": "shield",
+      "logo": "proxymojo"
+    },
+    {
       "id": "spotify",
       "width": 1200,
       "height": 630,
@@ -147,5 +182,5 @@
       "logo": "github"
     }
   ],
-  "uniqueIllustrations": 14
+  "uniqueIllustrations": 19
 }

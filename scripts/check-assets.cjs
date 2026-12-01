@@ -63,8 +63,8 @@ async function main() {
     }
   }
   const covers = require("../asset-sources/project-covers.json").covers;
-  if (covers.length !== 14 || new Set(covers.map((cover) => cover.id)).size !== 14)
-    errors.push("Expected 14 unique project covers.");
+  if (covers.length !== 19 || new Set(covers.map((cover) => cover.id)).size !== 19)
+    errors.push("Expected 19 unique project covers.");
   if (new Set(covers.map((cover) => cover.art)).size !== covers.length)
     errors.push("Each project cover must use a different niche illustration.");
   for (const cover of covers) {
