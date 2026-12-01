@@ -375,7 +375,7 @@ function PersonalProjects() {
         </p>
       </div>
       <details className="early-projects">
-      <summary>Explore five early projects <FiPlus aria-hidden="true" /></summary>
+      <summary>Explore four early projects <FiPlus aria-hidden="true" /></summary>
       <div className="personal-grid">
         {projects
           .filter((p) => p.name !== "Dynamic SEO Dates")

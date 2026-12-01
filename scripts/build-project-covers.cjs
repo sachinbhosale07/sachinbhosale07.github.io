@@ -11,7 +11,7 @@ const covers=[
  ['affninja',['AFFNINJA'],'PUBLISHING WEBSITE','Fast pages. Focused publishing.','affninja','campaign-target'],
  ['aimojo',['AIMOJO'],'AI TOOLS DIRECTORY','Helping readers discover useful tools.','aimojo','ai-brain'],
  ['dynamic-dates',['DYNAMIC','SEO DATES'],'WORDPRESS PLUGIN','One small plugin. Less repetitive work.','dates','dynamic-dates'],
- ['conference-nights',['CONFERENCE','NIGHTS'],'EVENT DISCOVERY APP','Find the gathering after the conference.','github','conference'],
+ ['affmashup',['AFFMASHUP'],'AFFILIATE EVENTS & COMMUNITY','Conferences. Side events. Better connections.','affmashup','conference'],
  ['spotify',['SPOTIFY','CLONE'],'EARLY WEB PROJECT','A music player made for learning.','github','music'],
  ['ichat',['iCHAT'],'REAL-TIME CHAT APP','Small messages. Real-time connections.','github','chat'],
  ['animewear',['ANIMEWEAR'],'EARLY E-COMMERCE PROJECT','An exercise in building a storefront.','github','fashion'],

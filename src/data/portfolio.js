@@ -130,13 +130,6 @@ export const projects = [
     tags: ["PHP", "Gutenberg", "WordPress"],
   },
   {
-    name: "Conference Nights",
-    type: "Web App",
-    text: "Dark-themed directory of conference side events with filtering and detailed event schedules.",
-    tags: ["React", "TypeScript", "Supabase"],
-    code: "https://github.com/sachinbhosale07/Event-Nights",
-  },
-  {
     name: "Spotify Clone",
     type: "Web App",
     image: spotify,

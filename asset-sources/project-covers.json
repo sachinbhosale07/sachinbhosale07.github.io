@@ -41,6 +41,10 @@
     {
       "id": "dates",
       "source": "Existing project brand asset"
+    },
+    {
+      "id": "affmashup",
+      "source": "https://affmashup.com/apple-touch-icon.png"
     }
   ],
   "covers": [
@@ -108,11 +112,11 @@
       "logo": "dates"
     },
     {
-      "id": "conference-nights",
+      "id": "affmashup",
       "width": 1200,
       "height": 630,
       "art": "conference",
-      "logo": "github"
+      "logo": "affmashup"
     },
     {
       "id": "spotify",

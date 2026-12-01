@@ -43,6 +43,16 @@ export const caseStudies = [
     url: "https://esimtweaks.com/", linkLabel: "View current website",
   },
   {
+    id: "affmashup", name: "AFFMashup", category: "Affiliate events & community", status: "Live", featured: true,
+    groups: ["Web apps"], stack: ["Event discovery", "Responsive UI", "Technical SEO"],
+    description: "Affiliate conferences, side events and useful planning tools in one place.",
+    role: "Website development, event discovery & responsive interfaces",
+    problem: "Conference and side-event information is spread across calendars and organizers, making it harder to plan a useful week.",
+    built: ["Searchable events with city, country and organizer navigation.", "Calendar and side-event discovery around the main conferences.", "Comparison and planning tools with clear event detail pages."],
+    outcome: "Live initiative by AFFMaven × AFFINCO Group, with public event and community pages.",
+    url: "https://affmashup.com/", linkLabel: "Visit AFFMashup",
+  },
+  {
     id: "dynamic-dates", name: "Dynamic SEO Dates", category: "Custom WordPress plugin", status: "Built",
     groups: ["WordPress", "Plugins"], stack: ["PHP", "Gutenberg", "WordPress"],
     description: "Server-rendered date shortcodes and editor tools that reduce repetitive content updates.",
@@ -73,5 +83,5 @@ export function filterCaseStudies(filter) {
 }
 
 export const earlyProjectCovers = {
-  "Conference Nights": "conference-nights", "Spotify Clone": "spotify", iChat: "ichat", AnimeWear: "animewear", "Quiz App": "quiz",
+  "Spotify Clone": "spotify", iChat: "ichat", AnimeWear: "animewear", "Quiz App": "quiz",
 };
