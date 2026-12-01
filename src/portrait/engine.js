@@ -114,8 +114,9 @@ export function createPortraitEngine({
     fadeStart = 0,
     ready = false,
     alpha = null;
+  // Start awake with eyes open, like the reference hero, instead of asleep.
   let pointer = [0.5, 0.5],
-    awake = false,
+    awake = true,
     lastInput = performance.now(),
     nextBlink = 0,
     blinkStart = 0;
@@ -139,13 +140,15 @@ export function createPortraitEngine({
   let nextIdle = 30000 + Math.random() * 15000;
   const acts = Object.keys(ACTIONS);
 
+  // The headband color a click would show next stays loaded, so the first click changes it at once.
+  const nextColor = () => COLORS[(colorIndex + 1) % COLORS.length];
   function trimCache() {
     if (textures.size <= cap) return;
     for (const [name, entry] of [...textures].sort(
       (a, b) => a[1].used - b[1].used,
     )) {
       if (
-        [current, previous, desired, "rest", "half", "closed"].includes(name) ||
+        [current, previous, desired, "rest", "half", "closed", nextColor()].includes(name) ||
         pinned.has(name)
       )
         continue;
@@ -291,6 +294,7 @@ export function createPortraitEngine({
       if (was.zone === "wrap") {
         colorIndex = (colorIndex + 1) % COLORS.length;
         react(COLORS[colorIndex], 900);
+        load(nextColor());
       } else {
         const response = TAP[was.zone];
         if (ACTIONS[response]) act(response, now);
@@ -383,6 +387,7 @@ export function createPortraitEngine({
       wake(performance.now());
       colorIndex = (colorIndex + 1) % COLORS.length;
       react(COLORS[colorIndex], 1000);
+      load(nextColor());
     }
     if (e.key === " ") {
       e.preventDefault();
@@ -572,7 +577,6 @@ export function createPortraitEngine({
     }
     await load("closed");
     if (disposed || contextLost) return;
-    if (textures.has("closed")) current = previous = "closed";
     ready = true;
     fallback.style.visibility = "hidden";
     canvas.style.opacity = "1";
@@ -580,6 +584,7 @@ export function createPortraitEngine({
     resize();
     schedule();
     await load("half");
+    await load(nextColor());
     for (const name of GAZE) {
       if (disposed) break;
       await load(name);
