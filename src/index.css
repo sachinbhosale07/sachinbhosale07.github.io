@@ -560,7 +560,9 @@ p {
   height: 48px;
   border: 1px solid #53535b;
   border-radius: 12px;
-  background: #1d1822;
+  background: #f4f5f4;
+  padding: 6px;
+  object-fit: contain;
   color: #dfc5f0;
   font-size: 25px;
   font-weight: 700;
@@ -581,7 +583,7 @@ p {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 30px;
+  gap: 12px;
   max-width: 1200px;
   margin: 78px auto 0;
   padding: 28px 0 0;
@@ -966,17 +968,19 @@ p {
 .contact-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8vw;
-  padding-top: 80px;
-  padding-bottom: 110px;
+  gap: clamp(40px,6vw,96px);
+  align-items: center;
+  padding-top: 96px;
+  padding-bottom: 96px;
   border-top: 1px solid var(--hairline);
+  background: radial-gradient(ellipse at bottom left,#26132e55,transparent 55%);
 }
 .contact-intro .eyebrow {
   color: #9f9ca6;
 }
 .contact-intro .display-title {
   margin: 20px 0 28px;
-  font-size: clamp(72px, 9vw, 142px);
+  font-size: clamp(66px, 8vw, 112px);
 }
 .contact-intro > p:not(.eyebrow) {
   color: #a5a5ad;
@@ -997,12 +1001,17 @@ p {
 .contact-socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 26px;
+  gap: 10px;
 }
 .contact-socials a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #38333e;
+  border-radius: 10px;
+  background: #17141b;
   color: #c3c2ca;
   font-size: 14px;
 }
@@ -1017,55 +1026,92 @@ p {
 }
 .contact-form {
   align-self: center;
-  padding-top: 14px;
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid #413747;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#211927,#131215 58%);
+  box-shadow: 0 20px 60px #0003;
+}
+.contact-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.contact-form-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #574063;
+  border-radius: 13px;
+  background: #302039;
+  color: #dbb9ef;
+  font-size: 23px;
+}
+.contact-form-heading h3 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.contact-form-heading p {
+  margin-top: 4px;
+  color: #b4aaba;
+  font-size: 14px;
 }
 .contact-form label {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  color: #bebcc6;
+  gap: 9px;
+  min-width: 0;
+  color: #d3cadb;
   font-size: 14px;
   font-weight: 400;
 }
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  margin-bottom: 34px;
+  gap: 18px;
+  margin-bottom: 22px;
 }
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  padding: 8px 0 14px;
-  border: 0;
-  border-bottom: 1px solid #4b4853;
-  border-radius: 0;
+  min-height: 50px;
+  padding: 13px 14px;
+  border: 1px solid #4b4152;
+  border-radius: 11px;
+  background: #100f13;
   color: #eef0f3;
   font-size: 16px;
   font-weight: 300;
   line-height: 1.6;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #797681;
+  color: #9990a3;
   opacity: 1;
 }
 .contact-form textarea {
-  min-height: 160px;
+  min-height: 140px;
   resize: vertical;
 }
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-bottom-color: #d6a9eb;
-  outline-offset: 5px;
+  border-color: #c69bdf;
+  box-shadow: 0 0 0 3px #b774dd18;
+  outline-offset: 3px;
 }
 .contact-form > .contact-pill {
-  margin-top: 32px;
+  width: 100%;
+  margin-top: 24px;
 }
 .form-status {
-  min-height: 50px;
-  margin-top: 18px;
+  min-height: 24px;
+  margin-top: 14px;
   color: #c7b3d0;
   font-size: 14px;
 }
@@ -1456,7 +1502,7 @@ p {
   .skills-strip {
     grid-column: 1 / -1;
     justify-content: flex-start;
-    gap: 12px 22px;
+    gap: 10px;
     margin: 22px 0 0;
     padding-top: 26px;
     font-size: 12px;
@@ -1662,8 +1708,11 @@ p {
     margin-top: 22px;
   }
   .contact-form {
-    padding-top: 0;
+    padding: 24px 20px;
   }
+  .contact-form-heading { gap: 12px; }
+  .contact-form-heading h3 { font-size: 22px; }
+  .contact-form-heading p { font-size: 14px; }
   .form-row {
     grid-template-columns: 1fr;
     gap: 25px;

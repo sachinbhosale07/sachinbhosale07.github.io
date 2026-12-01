@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FiCheck, FiCopy } from "react-icons/fi";
+import { FiCalendar, FiCheck, FiCopy } from "react-icons/fi";
 import { localCalendarDate, previewDateShortcode } from "../playground/dates";
 
 export default function DatePlayground() {
@@ -18,14 +18,14 @@ export default function DatePlayground() {
     }
   }
   return (
-    <section className="date-playground section-space light-panel" id="playground" aria-labelledby="playground-title">
+    <section className="date-playground section-space" id="playground" aria-labelledby="playground-title">
       <div className="playground-intro">
         <div>
           <p className="eyebrow">A small tool. Try it for yourself.</p>
-          <h2 id="playground-title" tabIndex="-1">Dates that<br /><span>keep up.</span></h2>
+          <h2 className="silver" id="playground-title" tabIndex="-1">Dates that<br /><span>keep up.</span></h2>
           <p>One of my custom WordPress plugins turns shortcodes into useful dates. Change the date and watch the output follow.</p>
         </div>
-        <img src={`${process.env.PUBLIC_URL}/covers/logos/dates.png`} alt="Dynamic SEO Dates plugin logo" width="160" height="160" loading="lazy" />
+        <div className="playground-brand"><span aria-hidden="true"><FiCalendar /></span><div>Dynamic SEO Dates<small>Custom WordPress plugin</small></div></div>
       </div>
       <div className="playground-shell">
         <div className="playground-controls">

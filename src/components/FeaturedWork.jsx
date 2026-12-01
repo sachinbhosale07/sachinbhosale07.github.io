@@ -3,6 +3,7 @@ import { FiPlus, FiX } from "react-icons/fi";
 import { caseStudies, filterCaseStudies, projectFilters } from "../data/caseStudies";
 import "./showcase.css";
 import Capabilities from "./Capabilities";
+import TechnologyBadge from "./TechnologyBadge";
 
 function ReviewComparison() {
   const [position, setPosition] = useState(50);
@@ -50,7 +51,7 @@ export default function FeaturedWork() {
       <div className="case-grid" id="project-results">
         {shown.map(project=><article className="case-card" key={project.id}>
           <img className="case-cover" src={project.cover} alt={`${project.name} portfolio cover`} width="1200" height="630" loading="lazy" />
-          <div className="case-card-content"><div className="case-card-meta"><p className="eyebrow">{project.category}</p><span className="case-status" data-status={project.status}>{project.status}</span></div><h3>{project.name}</h3><p className="case-description">{project.description}</p><div className="project-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><button type="button" className="case-open" onClick={event=>open(project,event)}>Read {project.name} case study <FiPlus aria-hidden="true" /></button></div>
+          <div className="case-card-content"><div className="case-card-meta"><p className="eyebrow">{project.category}</p><span className="case-status" data-status={project.status}>{project.status}</span></div><h3>{project.name}</h3><p className="case-description">{project.description}</p><div className="project-tags">{project.stack.map(tag=><TechnologyBadge name={tag} key={tag} />)}</div><button type="button" className="case-open" onClick={event=>open(project,event)} aria-label={`Read ${project.name} case study`}>View case study <FiPlus aria-hidden="true" /></button></div>
         </article>)}
       </div>
       <aside className="building-note" aria-label="Currently building"><div><p className="eyebrow">Currently building</p><h3>The next Seller Tools Hub.</h3><p>Directory, comparison and calculator workflows are built. The next milestone is preparing the newer version for production.</p></div><div><span className="building-date">Updated December 2026</span><button className="outline-pill" type="button" onClick={event=>open(caseStudies.find(p=>p.id==="seller-tools-hub"),event)}>Explore the work</button></div></aside>

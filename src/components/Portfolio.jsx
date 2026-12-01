@@ -11,6 +11,7 @@ import {
 import LivingPortrait from "./LivingPortrait";
 import FeaturedWork from "./FeaturedWork";
 import DatePlayground from "./DatePlayground";
+import TechnologyBadge from "./TechnologyBadge";
 import { caseStudies, earlyProjectCovers } from "../data/caseStudies";
 import {
   profile,
@@ -283,9 +284,7 @@ function About() {
           </span>
         </p>
         <div className="experience-note">
-          <span className="experience-monogram" aria-hidden="true">
-            A
-          </span>
+          <img className="experience-monogram" src={`${process.env.PUBLIC_URL}/covers/logos/affinco.png`} alt="" width="48" height="48" loading="lazy" />
           <div>
             <strong>{experience[0].role}</strong>
             <span>
@@ -304,7 +303,7 @@ function About() {
           .flatMap((g) => g.items)
           .filter((item) => ["WordPress", "PHP", "Next.js", "TypeScript", "Supabase", "Technical SEO", "Vibe coding"].includes(item))
           .map((item) => (
-            <span key={item}>{item}</span>
+            <TechnologyBadge name={item} key={item} />
           ))}
       </div>
     </section>
@@ -484,6 +483,7 @@ export function Contact() {
         method="POST"
         onSubmit={submit}
       >
+        <div className="contact-form-heading"><span className="contact-form-icon" aria-hidden="true"><FiMail /></span><div><h3>Send a message</h3><p>Tell me what you have in mind.</p></div></div>
         <div className="form-row">
           <label>
             Your name
@@ -492,7 +492,7 @@ export function Contact() {
               name="name"
               autoComplete="name"
               maxLength="120"
-              placeholder="How should I call you?"
+              placeholder="Your name"
               required
             />
           </label>
@@ -512,7 +512,7 @@ export function Contact() {
           Your project or opportunity
           <textarea
             name="message"
-            rows="5"
+            rows="4"
             minLength="10"
             maxLength="6000"
             placeholder="Project details, an open role, or what you need help with."
