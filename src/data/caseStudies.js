@@ -139,8 +139,7 @@ export const caseStudies = [
     role: "Plugin development & Block Editor tools",
     problem: "Dates in evergreen content and SEO fields become repetitive maintenance work when they are written by hand.",
     built: ["Date, year, month, age, countdown and event shortcodes.", "Server-rendered output using the WordPress site's date and timezone settings.", "Block Editor tools and a shortcode reference inside WordPress."],
-    outcome: "A working plugin with a small browser playground below. The playground demonstrates selected shortcode behavior without needing WordPress.",
-    demo: true,
+    outcome: "A working plugin that removes repetitive date updates from evergreen content and SEO fields.",
   },
   ...[
     ["affinco", "Affinco", "Company website", "Development and ongoing care for the agency I work with.", "https://affinco.com/"],

@@ -21,7 +21,7 @@ function ReviewComparison() {
   </div>;
 }
 
-function ProjectDetails({ project, close, showDemo }) {
+function ProjectDetails({ project, close }) {
   return <div className="case-dialog-inner">
     <div className="case-dialog-bar">
       <div className="case-dialog-label"><img src={project.logo} alt="" width="28" height="28" /><span>Behind the project</span></div>
@@ -47,7 +47,6 @@ function ProjectDetails({ project, close, showDemo }) {
       {project.comparison && <ReviewComparison />}
       <div className="case-actions">
         {project.url && <a className="outline-pill" href={project.url} target="_blank" rel="noreferrer">{project.linkLabel}</a>}
-        {project.demo && <button className="outline-pill" type="button" onClick={showDemo}>Try the shortcode playground</button>}
         <button className="case-back" type="button" onClick={close}>Back to projects</button>
       </div>
     </div>
@@ -74,7 +73,6 @@ export default function FeaturedWork() {
   function open(project, event) { opener.current = event.currentTarget; setActive(project); }
   function close() { dialog.current.close(); }
   function onClose() { setActive(null); opener.current?.focus({preventScroll:true}); }
-  function showDemo() { close(); requestAnimationFrame(() => { document.getElementById("playground")?.scrollIntoView({behavior:"instant"}); document.getElementById("playground-title")?.focus({preventScroll:true}); }); }
   return (
     <>
     <Capabilities onViewProject={(id,event)=>open(caseStudies.find(project=>project.id===id),event)} />
@@ -89,7 +87,7 @@ export default function FeaturedWork() {
       </div>
       <aside className="building-note" aria-label="Currently building"><div><p className="eyebrow">Currently building</p><h3>The next Seller Tools Hub.</h3><p>Directory, comparison and calculator workflows are built. The next milestone is preparing the newer version for production.</p></div><div><span className="building-date">Updated December 2026</span><button className="outline-pill" type="button" onClick={event=>open(caseStudies.find(p=>p.id==="seller-tools-hub"),event)}>Explore the work</button></div></aside>
       <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onClose={onClose} onClick={event=>{if(event.target===event.currentTarget)close();}}>
-        {active && <ProjectDetails project={active} close={close} showDemo={showDemo} />}
+        {active && <ProjectDetails project={active} close={close} />}
       </dialog>
     </section>
     </>

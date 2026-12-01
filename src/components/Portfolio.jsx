@@ -16,7 +16,7 @@ import {
 } from "react-icons/fi";
 import LivingPortrait from "./LivingPortrait";
 import FeaturedWork from "./FeaturedWork";
-import DatePlayground from "./DatePlayground";
+import Availability from "./Availability";
 import TechnologyBadge from "./TechnologyBadge";
 import { caseStudies, earlyProjectCovers } from "../data/caseStudies";
 import {
@@ -381,8 +381,6 @@ function PersonalProjects() {
           Small experiments in interfaces, JavaScript and building for the web.
         </p>
       </div>
-      <details className="early-projects">
-      <summary>Explore four early projects <FiPlus aria-hidden="true" /></summary>
       <div className="personal-grid">
         {projects
           .filter((p) => p.name !== "Dynamic SEO Dates")
@@ -424,7 +422,6 @@ function PersonalProjects() {
             </article>
           ))}
       </div>
-      </details>
     </section>
   );
 }
@@ -623,8 +620,8 @@ export default function Portfolio() {
         <About />
         <Services />
         <FeaturedWork />
-        <DatePlayground />
         <PersonalProjects />
+        <Availability />
         <Contact />
       </main>
       <Footer />
