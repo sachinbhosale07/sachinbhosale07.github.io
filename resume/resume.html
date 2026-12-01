@@ -14,7 +14,7 @@
   h1 { font-size: 20pt; margin: 0; letter-spacing: 0.5px; }
   .title { font-size: 11.5pt; font-weight: bold; margin: 2px 0 4px; }
   .contact { font-size: 9.5pt; }
-  .contact a { color: #111; text-decoration: none; }
+  .contact a, .project a { color: #111; text-decoration: none; }
   h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333; padding-bottom: 2px; margin: 14px 0 6px; }
   p { margin: 0 0 4px; }
   ul { margin: 2px 0 0; padding-left: 16px; }
@@ -39,49 +39,51 @@
 
 <h2>Professional Summary</h2>
 <p>
-  WordPress and Full-Stack Developer with 3+ years of WordPress, technical SEO and publishing
-  experience at Affinco. Build custom plugins, headless frontends and focused web apps with PHP,
-  Next.js, TypeScript and Supabase. Use AI-assisted development and vibe coding to prototype and
-  refine solutions, backed by testing, code review and responsive QA.
+  WordPress and Full-Stack Developer with 3+ years at Affinco. Build PHP plugins, comparison
+  platforms and provider feeds with MySQL, plus Next.js frontends and Supabase apps. Use
+  AI-assisted development and vibe coding with human review, automated tests and responsive QA.
 </p>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>WordPress:</b> Custom Themes, Custom Plugins, Gutenberg Blocks, Hooks and Filters, WordPress REST API</p>
-  <p><b>Development:</b> PHP, JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS, Git</p>
-  <p><b>Data and Access:</b> PostgreSQL, Supabase Auth, Row-Level Security, Database Migrations, API Integration</p>
-  <p><b>Quality:</b> Jest, Vitest, Playwright, Responsive QA, Semantic HTML, Keyboard Accessibility</p>
-  <p><b>SEO and Performance:</b> Technical SEO, JSON-LD Schema, Canonicals, Redirects, Core Web Vitals, Caching</p>
-  <p><b>Delivery:</b> GitHub Actions, Vercel, Cloudflare Pages, Cloudflare, Linux / Nginx</p>
+  <p><b>WordPress:</b> Custom Themes and Plugins, Gutenberg, WordPress REST API, Hooks, Composer</p>
+  <p><b>Development:</b> PHP, JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS</p>
+  <p><b>Data and Access:</b> MySQL, PostgreSQL, Supabase Auth, Row-Level Security, API Feeds and Data Syncs</p>
+  <p><b>AI and Quality:</b> AI Workflows, MCP, Human Review, Jest, Vitest, Playwright, Responsive QA, Accessibility</p>
+  <p><b>SEO and Performance:</b> Technical SEO, JSON-LD, Sitemaps, Canonicals, Redirects, Nginx, Redis</p>
+  <p><b>Delivery:</b> Git, GitHub Actions, WP-CLI, Vercel, Cloudflare Pages, Site Maintenance and Migrations</p>
 </div>
 
 <h2>Experience</h2>
 <div class="row"><span>WordPress Developer &amp; SEO Specialist, Affinco</span><span>Jan 2023 - Present</span></div>
 <p class="sub">Nagpur, India</p>
 <ul>
-  <li>Develop and maintain websites for Affinco and its publishing brands: affinco.com, AFFMaven, AFFNinja, AIMojo and AFFDude.</li>
-  <li>Build lightweight custom WordPress plugins and Gutenberg blocks, including Dynamic SEO Dates for auto-updating dates in content.</li>
-  <li>Create affiliate UI components: click-to-copy coupon boxes, deal grids, comparison tables and review templates.</li>
+  <li>Develop and maintain Affinco websites, including AFFMaven, AFFNinja, AIMojo and AFFDude.</li>
+  <li>Build custom WordPress plugins, Gutenberg blocks and reusable coupon, comparison and review components, including Dynamic SEO Dates for auto-updating content.</li>
   <li>Implement technical SEO: JSON-LD schema, semantic HTML, internal linking, XML sitemaps and content structure for AI answer engines.</li>
   <li>Improve Core Web Vitals with caching, image optimisation, script deferral and Cloudflare; maintain sites through updates, security hardening, migrations and troubleshooting.</li>
 </ul>
 
 <h2>Projects</h2>
 <div class="project">
-  <p><b>Dynamic SEO Dates</b> - WordPress Plugin (PHP, Gutenberg)</p>
-  <p>Lightweight plugin that inserts auto-updating dates via shortcodes and a Gutenberg block, keeping evergreen articles and search snippets current.</p>
+  <p><b><a href="https://affdigest.com/">AFFDigest</a></b> - Affiliate Network Intelligence (WordPress, PHP, Custom Plugin)</p>
+  <p>Built a sourced data model, network-matching tools and comparisons, with source dates, confidence checks and human-reviewed AI drafts.</p>
 </div>
 <div class="project">
-  <p><b>AFFDude</b> - Headless WordPress Directory (Next.js, WordPress)</p>
-  <p>Content discovery, reusable review layouts and integration of CMS redirects, canonicals and sitemap controls.</p>
+  <p><b><a href="https://esimaddict.com/">eSIMAddict</a></b> - Travel eSIM Comparison (PHP 8, MySQL, Provider APIs)</p>
+  <p>Built provider-feed syncs, price-per-GB rankings and catalogue refreshes, using content hashes and index gates for reliable, searchable data.</p>
 </div>
 <div class="project">
-  <p><b>My Fitness Buddy</b> - Gym Management App, Pilot (Next.js, TypeScript, Supabase)</p>
+  <p><b><a href="https://hostingscale.com/">HostingScale</a></b> - Hosting Comparison Platform (WordPress, PHP)</p>
+  <p>Developed a custom platform plugin, provider and plan templates, a rules-based hosting advisor and renewal-price reports with CSV export.</p>
+</div>
+<div class="project">
+  <p><b><a href="https://affdude.com/">AFFDude</a></b> - Headless WordPress Directory (Next.js, WordPress)</p>
+  <p>Headless content discovery, reusable reviews, CMS redirects, canonicals and sitemap integration.</p>
+</div>
+<div class="project">
+  <p><b><a href="https://my-fitness-buddy-kappa.vercel.app/">My Fitness Buddy</a></b> - Gym Management App, Pilot (Next.js, TypeScript, Supabase)</p>
   <p>Memberships, renewals, invoices and reporting with staff roles, database access controls and automated tests.</p>
-</div>
-<div class="project">
-  <p><b>AFFMashup</b> - Affiliate Events and Community</p>
-  <p>Conference and side-event discovery, calendar navigation and useful planning interfaces.</p>
 </div>
 
 </body>

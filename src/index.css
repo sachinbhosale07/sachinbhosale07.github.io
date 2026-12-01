@@ -422,6 +422,7 @@ p {
   font-size: 14px;
   color: #989aa0;
 }
+.ribbon-caption-mobile { display: none; }
 .ribbon-track {
   overflow: hidden;
   padding: 6px 0;
@@ -1351,7 +1352,8 @@ p {
   }
   .hero {
     height: 100svh;
-    min-height: 880px;
+    /* Leave room for the portrait and its help text as the two-line name grows. */
+    min-height: max(880px, calc(750px + 35.7vw));
   }
   .site-header {
     padding-top: 25px;
@@ -1447,10 +1449,30 @@ p {
   .ribbon-caption > span:last-child {
     text-align: right;
   }
+  .ribbon-caption-desktop { display: none; }
+  .ribbon-caption-mobile { display: inline; }
+  .ribbon-track {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-inline: var(--page-gutter);
+    padding-bottom: 12px;
+    scroll-padding-inline: var(--page-gutter);
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: #675471 #17131c;
+  }
+  .ribbon-track .ribbon-row {
+    transform: none !important;
+    will-change: auto;
+  }
+  .ribbon-copy[aria-hidden="true"] { display: none; }
   .ribbon-tile {
-    width: 280px;
-    height: 147px;
+    width: min(78vw, 280px);
+    height: auto;
     border-radius: 16px;
+    scroll-snap-align: start;
   }
   .ribbon-tile > span {
     font-size: 12px;

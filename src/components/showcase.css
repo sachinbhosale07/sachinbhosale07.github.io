@@ -92,6 +92,8 @@
 .capabilities-heading h2 { margin-top: 22px; font-size: clamp(62px,7vw,104px); }
 .capabilities-heading > p { max-width: 420px; color: var(--muted); font-size: 18px; }
 .capabilities-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.capabilities-additional { margin-top: 22px; }
+.skills-toggle { display: none; }
 .capability-card { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--hairline); border-radius: 22px; background: linear-gradient(145deg,#19161d,#111113 60%); }
 .capability-icon { box-sizing: content-box; width: 23px; height: 23px; padding: 12px; margin-bottom: 22px; border: 1px solid #493951; border-radius: 13px; background: #251d2d; color: #cdb1e6; }
 .capability-card h3 { font-size: 23px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
@@ -124,6 +126,11 @@
  .capabilities-heading h2 { font-size: clamp(40px,11vw,62px); }
  .capabilities-heading > p { max-width: none; font-size: 16px; }
  .capabilities-grid { grid-template-columns: 1fr; gap: 18px; }
+ .capabilities-additional[data-expanded="false"] { display: none; }
+ .capabilities-additional { margin-top: 18px; }
+ .skills-toggle { display: inline-flex; gap: 14px; margin-top: 24px; }
+ .skills-toggle svg { width: 20px; height: 20px; }
+ .skills-toggle[aria-expanded="true"] svg { transform: rotate(45deg); }
  .capability-card { padding: 26px; }
  .capability-card h3 { min-height: 0; }
  .capability-icon { margin-bottom: 20px; }

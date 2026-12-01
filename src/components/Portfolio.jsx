@@ -214,10 +214,11 @@ function WorkRibbon() {
     <section className="work-ribbon" aria-label="A glimpse of my work">
       <div className="ribbon-caption">
         <span>A few things I've worked on</span>
-        <span>Built, improved & maintained</span>
+        <span className="ribbon-caption-desktop">Built, improved & maintained</span>
+        <span className="ribbon-caption-mobile">Swipe to explore</span>
       </div>
       {rows.map((row, index) => (
-        <div key={index} className={`ribbon-track ribbon-track-${index}`}>
+        <div key={index} className={`ribbon-track ribbon-track-${index}`} role="region" aria-label={`${index === 0 ? "Company" : "Featured"} project gallery`} tabIndex="0">
           <div className="ribbon-row">
             {[0, 1, 2].map((copy) => (
               <div
@@ -238,8 +239,8 @@ function WorkRibbon() {
                       src={item.image}
                       alt={copy ? "" : `${item.name} project cover`}
                       loading="lazy"
-                      width="420"
-                      height="270"
+                      width="1200"
+                      height="630"
                     />
                     <span>{item.name}</span>
                   </a>
@@ -620,8 +621,8 @@ export default function Portfolio() {
         <About />
         <Services />
         <FeaturedWork />
-        <PersonalProjects />
         <Availability />
+        <PersonalProjects />
         <Contact />
       </main>
       <Footer />
