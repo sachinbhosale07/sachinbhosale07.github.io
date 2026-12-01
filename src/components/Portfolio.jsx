@@ -7,6 +7,12 @@ import {
   FiPlay,
   FiPlus,
   FiCheck,
+  FiCode,
+  FiLayers,
+  FiMonitor,
+  FiSearch,
+  FiTool,
+  FiZap,
 } from "react-icons/fi";
 import LivingPortrait from "./LivingPortrait";
 import FeaturedWork from "./FeaturedWork";
@@ -51,6 +57,7 @@ const services = [
     "The work that keeps a good site running. Updates, migrations, security hardening and patient troubleshooting.",
   ],
 ];
+const serviceIcons = [FiMonitor, FiCode, FiLayers, FiSearch, FiZap, FiTool];
 function useMotion() {
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -325,11 +332,11 @@ function Services() {
         <p>From the first idea to the everyday details.</p>
       </div>
       <div className="service-list">
-        {services.map(([name, description], i) => (
+        {services.map(([name, description], i) => {
+          const Icon = serviceIcons[i];
+          return (
           <article className="service-item" key={name}>
-            <span className="service-number" aria-hidden="true">
-              0{i + 1}
-            </span>
+            <span className="service-icon"><Icon aria-hidden="true" /></span>
             <div>
               <h3>
                 <button
@@ -351,7 +358,8 @@ function Services() {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -84,7 +84,7 @@ export const caseStudies = [
     built: ["WordPress layouts and practical content components.", "Technical SEO and performance-focused refinements.", "Ongoing maintenance and responsive interface checks."],
     outcome: "Work delivered as part of the Affinco team. The linked website represents the wider team's ongoing work.",
   })),
-].map((project) => ({ ...project, cover: asset(project.id) }));
+].map((project) => ({ ...project, cover: asset(project.id), logo: `${process.env.PUBLIC_URL}/covers/logos/${({ "fitness-buddy": "fitness", "seller-tools-hub": "seller", "dynamic-dates": "dates" })[project.id] || project.id}.png` }));
 
 export function filterCaseStudies(filter) {
   if (filter === "Featured") return caseStudies.filter((project) => project.featured);

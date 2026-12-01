@@ -21,6 +21,39 @@ function ReviewComparison() {
   </div>;
 }
 
+function ProjectDetails({ project, close, showDemo }) {
+  return <div className="case-dialog-inner">
+    <div className="case-dialog-bar">
+      <div className="case-dialog-label"><img src={project.logo} alt="" width="28" height="28" /><span>Behind the project</span></div>
+      <button autoFocus type="button" onClick={close} aria-label="Close case study"><FiX aria-hidden="true" /></button>
+    </div>
+    <div className="case-dialog-hero">
+      <img className="case-dialog-cover" src={project.cover} alt={`${project.name} portfolio cover`} width="1200" height="630" />
+      <div className="case-hero-copy">
+        <div className="case-card-meta"><p className="eyebrow">{project.category}</p><span className="case-status" data-status={project.status}>{project.status}</span></div>
+        <h2 className="silver" id="case-title">{project.name}</h2>
+        <p className="case-lead">{project.description}</p>
+      </div>
+    </div>
+    <div className="case-body">
+      <dl className="case-facts">
+        <div><dt>My contribution</dt><dd>{project.role}</dd></div>
+        <div><dt>Tools & technologies</dt><dd className="project-tags">{project.stack.map(tool=><TechnologyBadge name={tool} key={tool} />)}</dd></div>
+      </dl>
+      <h3>The problem</h3><p>{project.problem}</p>
+      <h3>What I worked on</h3><ul>{project.built.map(line=><li key={line}>{line}</li>)}</ul>
+      {project.engineering && <div className="case-engineering"><h3>Engineering details</h3><dl>{project.engineering.map(item=><div key={item.title}><dt>{item.title}</dt><dd>{item.detail}</dd></div>)}</dl></div>}
+      <div className="case-outcome"><h3>Where it stands</h3><p>{project.outcome}</p></div>
+      {project.comparison && <ReviewComparison />}
+      <div className="case-actions">
+        {project.url && <a className="outline-pill" href={project.url} target="_blank" rel="noreferrer">{project.linkLabel}</a>}
+        {project.demo && <button className="outline-pill" type="button" onClick={showDemo}>Try the shortcode playground</button>}
+        <button className="case-back" type="button" onClick={close}>Back to projects</button>
+      </div>
+    </div>
+  </div>;
+}
+
 export default function FeaturedWork() {
   const [filter, setFilter] = useState("Featured");
   const [active, setActive] = useState(null);
@@ -56,7 +89,7 @@ export default function FeaturedWork() {
       </div>
       <aside className="building-note" aria-label="Currently building"><div><p className="eyebrow">Currently building</p><h3>The next Seller Tools Hub.</h3><p>Directory, comparison and calculator workflows are built. The next milestone is preparing the newer version for production.</p></div><div><span className="building-date">Updated December 2026</span><button className="outline-pill" type="button" onClick={event=>open(caseStudies.find(p=>p.id==="seller-tools-hub"),event)}>Explore the work</button></div></aside>
       <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onClose={onClose} onClick={event=>{if(event.target===event.currentTarget)close();}}>
-        {active && <div className="case-dialog-inner"><div className="case-dialog-bar"><span>Behind the project</span><button autoFocus type="button" onClick={close} aria-label="Close case study"><FiX aria-hidden="true" /></button></div><img className="case-dialog-cover" src={active.cover} alt={`${active.name} portfolio cover`} width="1200" height="630" /><div className="case-body"><div className="case-card-meta"><p className="eyebrow">{active.category}</p><span className="case-status" data-status={active.status}>{active.status}</span></div><h2 id="case-title">{active.name}</h2><p className="case-lead">{active.description}</p><dl className="case-facts"><div><dt>My contribution</dt><dd>{active.role}</dd></div><div><dt>Tools & technologies</dt><dd>{active.stack.join(" · ")}</dd></div></dl><h3>The problem</h3><p>{active.problem}</p><h3>What I worked on</h3><ul>{active.built.map(line=><li key={line}>{line}</li>)}</ul>{active.engineering && <div className="case-engineering"><h3>Engineering details</h3><dl>{active.engineering.map(item=><div key={item.title}><dt>{item.title}</dt><dd>{item.detail}</dd></div>)}</dl></div>}<h3>Where it stands</h3><p>{active.outcome}</p>{active.comparison && <ReviewComparison />}<div className="case-actions">{active.url && <a className="outline-pill" href={active.url} target="_blank" rel="noreferrer">{active.linkLabel}</a>}{active.demo && <button className="outline-pill" type="button" onClick={showDemo}>Try the shortcode playground</button>}<button className="case-back" type="button" onClick={close}>Back to projects</button></div></div></div>}
+        {active && <ProjectDetails project={active} close={close} showDemo={showDemo} />}
       </dialog>
     </section>
     </>
