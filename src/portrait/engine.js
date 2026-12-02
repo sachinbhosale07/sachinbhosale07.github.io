@@ -207,7 +207,8 @@ export function createPortraitEngine({
         failed.add(name);
         resolve(false);
       };
-      img.src = `${baseUrl}/${name}.webp`;
+      const imageState = name === "dizzy" ? "rest" : name;
+      img.src = `${baseUrl}/${imageState}.webp`;
     }).finally(() => inFlight.delete(name));
     inFlight.set(name, promise);
     return promise;
