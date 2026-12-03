@@ -139,8 +139,8 @@ function Hero({ motion }) {
       <div className="hero-bottom">
         <div className="hero-role">
           <p>
-            WordPress &
-            <br />full-stack developer.
+            Frontend & headless
+            <br />WordPress developer.
           </p>
           <span>Next.js · Supabase · Technical SEO<br />AI-assisted development · Vibe coder</span>
         </div>

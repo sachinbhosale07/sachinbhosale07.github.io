@@ -12,14 +12,14 @@ import quiz from "../asset/projects/quiz.jpg";
 
 export const profile = {
   name: "Sachin Bhosale",
-  title: "WordPress & Full-Stack Developer",
+  title: "Frontend & Headless WordPress Developer",
   location: "Nagpur, Maharashtra, India",
   email: "sachin.work2424@gmail.com",
   linkedin: "https://www.linkedin.com/in/sachin-bhosale04/",
   github: "https://github.com/sachinbhosale07",
   resume: `${process.env.PUBLIC_URL}/Sachin-Bhosale-Resume.pdf`,
   intro:
-    "WordPress and full-stack developer building practical websites, custom plugins and web apps with Next.js, TypeScript, Supabase and technical SEO. AI-assisted development and vibe coding, backed by review and testing.",
+    "Frontend and headless WordPress developer building practical websites, custom plugins and web apps with Next.js, TypeScript, Supabase and technical SEO. AI-assisted development and vibe coding, backed by review and testing.",
 };
 
 export const about = {
