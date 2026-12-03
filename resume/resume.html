@@ -1,90 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8">
 <title>Sachin Bhosale - Resume</title>
-<!--
-  ATS-friendly resume source. Single column, standard headings, real text only.
-  Regenerate the PDF with: node resume/build-pdf.js
--->
 <style>
-  @page { size: A4; margin: 14mm 16mm; }
+  @page { size: A4; margin: 11mm 13mm 9mm; }
   * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #111; margin: 0; }
-  h1 { font-size: 20pt; margin: 0; letter-spacing: 0.5px; }
-  .title { font-size: 11.5pt; font-weight: bold; margin: 2px 0 4px; }
-  .contact { font-size: 9.5pt; }
-  .contact a, .project a { color: #111; text-decoration: none; }
-  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333; padding-bottom: 2px; margin: 14px 0 6px; }
-  p { margin: 0 0 4px; }
-  ul { margin: 2px 0 0; padding-left: 16px; }
-  li { margin-bottom: 2px; }
-  .row { display: flex; justify-content: space-between; font-weight: bold; }
-  .sub { font-style: italic; margin-bottom: 2px; }
-  .skills p { margin-bottom: 2px; }
-  .project { margin-bottom: 6px; break-inside: avoid; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 9.7pt; line-height: 1.3; margin: 0; }
+  h1 { font-size: 22pt; margin: 0; letter-spacing: .3px; }
+  .role { font-weight: 700; font-size: 11pt; margin: 2px 0 2px; }
+  .contact { font-size: 8.8pt; color: #222; }
+  h2 { font-size: 10pt; letter-spacing: 1.4px; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1.3px solid #111; }
+  p { margin: 0; }
+  .skills p { margin: 1px 0; }
+  .job-head { display: flex; justify-content: space-between; font-weight: 700; }
+  .loc { font-style: italic; margin-bottom: 1px; }
+  ul { margin: 1px 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  .proj { margin-top: 4px; }
+  .proj b { font-weight: 700; }
+  a { color: inherit; text-decoration: none; }
+  a.link { color: #1a56db; text-decoration: underline; }
 </style>
 </head>
 <body>
+  <h1>SACHIN BHOSALE</h1>
+  <div class="role">Frontend &amp; Headless WordPress Developer</div>
+  <div class="contact">Nagpur, Maharashtra, India | <a href="mailto:sachin.work2424@gmail.com">sachin.work2424@gmail.com</a> | <a href="https://www.linkedin.com/in/sachin-bhosale04/">linkedin.com/in/sachin-bhosale04</a> |<br>
+  <a href="https://github.com/sachinbhosale07">github.com/sachinbhosale07</a> | Portfolio: <a class="link" href="https://sachinbhosale07.github.io/">sachinbhosale07.github.io</a></div>
 
-<h1>SACHIN BHOSALE</h1>
-<p class="title">WordPress &amp; Full-Stack Developer</p>
-<p class="contact">
-  Nagpur, Maharashtra, India |
-  <a href="mailto:sachin.work2424@gmail.com">sachin.work2424@gmail.com</a> |
-  <a href="https://www.linkedin.com/in/sachin-bhosale04/">linkedin.com/in/sachin-bhosale04</a> |
-  <a href="https://github.com/sachinbhosale07">github.com/sachinbhosale07</a> |
-  <a href="https://sachinbhosale07.github.io/">sachinbhosale07.github.io</a>
-</p>
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p>Frontend and Headless WordPress Developer with 3+ years at Affinco. Build headless WordPress backends with Next.js
+  frontends, custom PHP plugins, comparison platforms and provider feeds, plus Supabase apps. Use AI-assisted
+  development with Claude Code and vibe coding, backed by human review, automated tests and responsive QA.</p>
 
-<h2>Professional Summary</h2>
-<p>
-  WordPress and Full-Stack Developer with 3+ years at Affinco. Build PHP plugins, comparison
-  platforms and provider feeds with MySQL, plus Next.js frontends and Supabase apps. Use
-  AI-assisted development and vibe coding with human review, automated tests and responsive QA.
-</p>
+  <h2>SKILLS</h2>
+  <div class="skills">
+    <p><b>Frontend:</b> Next.js, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, CSS Animation, UI/UX</p>
+    <p><b>WordPress:</b> Headless WordPress, Custom Themes and Plugins, ACF, Gutenberg, WordPress REST API, Hooks, Composer</p>
+    <p><b>Data and Access:</b> PHP, MySQL, PostgreSQL, Supabase Auth, Row-Level Security, API Feeds and Data Syncs</p>
+    <p><b>AI and Quality:</b> Claude Code, MCP, AI Workflows, Web Scraping (Firecrawl), Jest, Vitest, Playwright, Accessibility</p>
+    <p><b>SEO and Performance:</b> Technical SEO, JSON-LD, Sitemaps, Canonicals, Redirects, Core Web Vitals, Nginx, Redis</p>
+    <p><b>Delivery:</b> Git, GitHub Actions, WP-CLI, Vercel, Cloudflare Pages, Site Maintenance and Migrations</p>
+  </div>
 
-<h2>Skills</h2>
-<div class="skills">
-  <p><b>WordPress:</b> Custom Themes and Plugins, Gutenberg, WordPress REST API, Hooks, Composer</p>
-  <p><b>Development:</b> PHP, JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS</p>
-  <p><b>Data and Access:</b> MySQL, PostgreSQL, Supabase Auth, Row-Level Security, API Feeds and Data Syncs</p>
-  <p><b>AI and Quality:</b> AI Workflows, MCP, Human Review, Jest, Vitest, Playwright, Responsive QA, Accessibility</p>
-  <p><b>SEO and Performance:</b> Technical SEO, JSON-LD, Sitemaps, Canonicals, Redirects, Nginx, Redis</p>
-  <p><b>Delivery:</b> Git, GitHub Actions, WP-CLI, Vercel, Cloudflare Pages, Site Maintenance and Migrations</p>
-</div>
+  <h2>EXPERIENCE</h2>
+  <div class="job-head"><span>Frontend &amp; Headless WordPress Developer, Affinco</span><span>Jun 2023 - Present</span></div>
+  <div class="loc">Nagpur, India | affinco.com | affmaven.com</div>
+  <ul>
+    <li>Build headless WordPress backends (custom plugin, ACF-registered post types, custom REST API) powering Next.js 16 frontends.</li>
+    <li>Built an AI &amp; SaaS tools directory with 1,800+ listings: bulk affiliate import, automated logo, description and pricing
+      enrichment, cloaked tracked outbound links and an animated macOS-style interface.</li>
+    <li>Develop and maintain Affinco websites, including affinco.com, affmaven.com, AFFNinja, AIMojo and AFFDude; build custom WordPress plugins,
+      Gutenberg blocks and reusable coupon, comparison and review components, including Dynamic SEO Dates.</li>
+    <li>Implement technical SEO: JSON-LD schema, semantic HTML, internal linking, XML sitemaps and content structure for AI answer engines.</li>
+    <li>Improve Core Web Vitals with caching, image optimisation, script deferral and Cloudflare; maintain sites through updates,
+      security hardening, migrations and troubleshooting.</li>
+  </ul>
 
-<h2>Experience</h2>
-<div class="row"><span>WordPress Developer &amp; SEO Specialist, Affinco</span><span>Jan 2023 - Present</span></div>
-<p class="sub">Nagpur, India</p>
-<ul>
-  <li>Develop and maintain Affinco websites, including AFFMaven, AFFNinja, AIMojo and AFFDude.</li>
-  <li>Build custom WordPress plugins, Gutenberg blocks and reusable coupon, comparison and review components, including Dynamic SEO Dates for auto-updating content.</li>
-  <li>Implement technical SEO: JSON-LD schema, semantic HTML, internal linking, XML sitemaps and content structure for AI answer engines.</li>
-  <li>Improve Core Web Vitals with caching, image optimisation, script deferral and Cloudflare; maintain sites through updates, security hardening, migrations and troubleshooting.</li>
-</ul>
+  <h2>PROJECTS</h2>
+  <div class="proj"><p><b>affinco.com</b> - Affinco Company Website (WordPress, Technical SEO)</p>
+  <p>Build and maintain the company website: custom layouts, structured data, performance tuning and ongoing updates.</p></div>
+  <div class="proj"><p><b>affmaven.com</b> - Affiliate Marketing Publishing Site (WordPress, Technical SEO)</p>
+  <p>Develop and maintain the publishing site with reusable review, coupon and comparison components, schema and Core Web Vitals work.</p></div>
+  <div class="proj"><p><b>AFFDigest</b> - Affiliate Network Intelligence (WordPress, PHP, Custom Plugin)</p>
+  <p>Built a sourced data model, network-matching tools and comparisons, with source dates, confidence checks and human-reviewed AI drafts.</p></div>
+  <div class="proj"><p><b>eSIMAddict</b> - Travel eSIM Comparison (PHP 8, MySQL, Provider APIs)</p>
+  <p>Built provider-feed syncs, price-per-GB rankings and catalogue refreshes, using content hashes and index gates for reliable, searchable data.</p></div>
+  <div class="proj"><p><b>HostingScale</b> - Hosting Comparison Platform (WordPress, PHP)</p>
+  <p>Developed a custom platform plugin, provider and plan templates, a rules-based hosting advisor and renewal-price reports with CSV export.</p></div>
+  <div class="proj"><p><b>AFFDude</b> - Headless WordPress Directory (Next.js, WordPress)</p>
+  <p>Headless content discovery, reusable reviews, CMS redirects, canonicals and sitemap integration.</p></div>
+  <div class="proj"><p><b>My Fitness Buddy</b> - Gym Management App, Pilot (Next.js, TypeScript, Supabase)</p>
+  <p>Memberships, renewals, invoices and reporting with staff roles, database access controls and automated tests.</p></div>
 
-<h2>Projects</h2>
-<div class="project">
-  <p><b><a href="https://affdigest.com/">AFFDigest</a></b> - Affiliate Network Intelligence (WordPress, PHP, Custom Plugin)</p>
-  <p>Built a sourced data model, network-matching tools and comparisons, with source dates, confidence checks and human-reviewed AI drafts.</p>
-</div>
-<div class="project">
-  <p><b><a href="https://esimaddict.com/">eSIMAddict</a></b> - Travel eSIM Comparison (PHP 8, MySQL, Provider APIs)</p>
-  <p>Built provider-feed syncs, price-per-GB rankings and catalogue refreshes, using content hashes and index gates for reliable, searchable data.</p>
-</div>
-<div class="project">
-  <p><b><a href="https://hostingscale.com/">HostingScale</a></b> - Hosting Comparison Platform (WordPress, PHP)</p>
-  <p>Developed a custom platform plugin, provider and plan templates, a rules-based hosting advisor and renewal-price reports with CSV export.</p>
-</div>
-<div class="project">
-  <p><b><a href="https://affdude.com/">AFFDude</a></b> - Headless WordPress Directory (Next.js, WordPress)</p>
-  <p>Headless content discovery, reusable reviews, CMS redirects, canonicals and sitemap integration.</p>
-</div>
-<div class="project">
-  <p><b><a href="https://my-fitness-buddy-kappa.vercel.app/">My Fitness Buddy</a></b> - Gym Management App, Pilot (Next.js, TypeScript, Supabase)</p>
-  <p>Memberships, renewals, invoices and reporting with staff roles, database access controls and automated tests.</p>
-</div>
-
+  <h2>EDUCATION</h2>
+  <p><b>Bachelor of Computer Applications (BCA)</b> - Kamla Nehru College, Sakkardhara, Nagpur</p>
 </body>
 </html>
